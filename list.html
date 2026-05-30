@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Must-See List</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #222222;
+    --accent: #e8c547;
+    --accent2: #e85447;
+    --accent3: #47b8e8;
+    --accent4: #a347e8;
+    --text: #e8e8e8;
+    --muted: #666;
+    --checked-bg: #1a1a0a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  header {
+    padding: 60px 40px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 200px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+
+  h1 span {
+    color: var(--accent);
+    display: block;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+    letter-spacing: 1px;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 40px;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    align-items: center;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .progress-wrap {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+  }
+
+  .progress-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: 2px;
+  }
+
+  .controls {
+    padding: 24px 40px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(232, 197, 71, 0.05);
+  }
+
+  .filter-btn.active {
+    background: rgba(232, 197, 71, 0.1);
+  }
+
+  .search-box {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    outline: none;
+    flex: 1;
+    min-width: 200px;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus { border-color: var(--accent3); }
+  .search-box::placeholder { color: var(--muted); }
+
+  main {
+    padding: 0 40px 80px;
+  }
+
+  .category-section {
+    margin-top: 60px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .category-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .category-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+  }
+
+  .movies .category-title { color: var(--accent); }
+  .tv .category-title { color: var(--accent2); }
+  .games .category-title { color: var(--accent3); }
+  .albums .category-title { color: var(--accent4); }
+  .anime .category-title { color: #e84789; }
+  .books .category-title { color: #47e8a3; }
+
+  .category-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  .subcategory {
+    margin-bottom: 32px;
+  }
+
+  .subcategory-title {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2px;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+    position: relative;
+    user-select: none;
+  }
+
+  .item:hover {
+    background: #161616;
+    border-color: var(--border);
+  }
+
+  .item.checked {
+    background: var(--checked-bg);
+    opacity: 0.5;
+  }
+
+  .item.checked .item-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .checkbox {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--muted);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .item.checked .checkbox {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .checkmark {
+    display: none;
+    font-size: 11px;
+    color: var(--bg);
+    font-weight: bold;
+  }
+
+  .item.checked .checkmark { display: block; }
+
+  .item-info { flex: 1; min-width: 0; }
+
+  .item-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+
+  .item-meta {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .item-badge {
+    font-size: 9px;
+    padding: 2px 7px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .badge-essential { background: rgba(232, 197, 71, 0.15); color: var(--accent); }
+  .badge-cult { background: rgba(232, 84, 71, 0.15); color: var(--accent2); }
+  .badge-classic { background: rgba(71, 184, 232, 0.15); color: var(--accent3); }
+
+  .hidden { display: none !important; }
+
+  .section-hidden { display: none; }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 20px 30px; }
+    .stats-bar { padding: 16px 20px; gap: 20px; }
+    .controls { padding: 16px 20px; }
+    main { padding: 0 20px 60px; }
+    .items-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 56px; }
+  }
+
+  .confetti-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  @keyframes fly-up {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(-200px) rotate(720deg) scale(0); opacity: 0; }
+  }
+
+  .milestone {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    padding: 16px 28px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 500;
+  }
+
+  .milestone.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">★ Happy 15th Birthday ★ The Ultimate Cultural Canon</div>
+  <h1>THE<span>LIST</span></h1>
+  <div class="header-sub">Movies · TV Shows · Video Games · Albums · Anime · Books — check everything you've seen</div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num" id="checked-count">0</div>
+    <div class="stat-label">Completed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="total-count">0</div>
+    <div class="stat-label">Total</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="pct-count">0%</div>
+    <div class="stat-label">Progress</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="progress-label" id="progress-label">Your journey begins...</div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="movies">🎬 Movies</button>
+  <button class="filter-btn" data-filter="tv">📺 TV</button>
+  <button class="filter-btn" data-filter="games">🎮 Games</button>
+  <button class="filter-btn" data-filter="albums">🎵 Albums</button>
+  <button class="filter-btn" data-filter="anime">⛩️ Anime</button>
+  <button class="filter-btn" data-filter="books">📖 Books</button>
+  <button class="filter-btn" data-filter="unchecked">☐ Unseen only</button>
+  <input class="search-box" type="text" placeholder="Search anything..." id="search-input">
+</div>
+
+<main id="main-content"></main>
+
+<div class="milestone" id="milestone"></div>
+
+<script>
+const DATA = {
+  movies: {
+    icon: "🎬",
+    color: "#e8c547",
+    subcategories: {
+      "1920s–1950s: The Foundations": [
+        { title: "Metropolis", year: "1927", meta: "Fritz Lang · Silent sci-fi masterpiece", badge: "essential" },
+        { title: "Nosferatu", year: "1922", meta: "Murnau · The original vampire film", badge: "essential" },
+        { title: "Battleship Potemkin", year: "1925", meta: "Eisenstein · Revolutionary cinema", badge: "classic" },
+        { title: "City Lights", year: "1931", meta: "Charlie Chaplin · The greatest silent comedy", badge: "essential" },
+        { title: "M", year: "1931", meta: "Fritz Lang · Peter Lorre's haunting performance", badge: "essential" },
+        { title: "It Happened One Night", year: "1934", meta: "Capra · First Best Picture sweep", badge: "classic" },
+        { title: "Snow White and the Seven Dwarfs", year: "1937", meta: "Disney · First feature-length animation", badge: "essential" },
+        { title: "The Wizard of Oz", year: "1939", meta: "Fleming · There's no place like home", badge: "essential" },
+        { title: "Gone with the Wind", year: "1939", meta: "Fleming · Epic of the old South", badge: "classic" },
+        { title: "Citizen Kane", year: "1941", meta: "Welles · The most analyzed film ever made", badge: "essential" },
+        { title: "Casablanca", year: "1942", meta: "Curtiz · Here's looking at you, kid", badge: "essential" },
+        { title: "Double Indemnity", year: "1944", meta: "Wilder · Definitive film noir", badge: "essential" },
+        { title: "It's a Wonderful Life", year: "1946", meta: "Capra · Holiday canon", badge: "classic" },
+        { title: "Bicycle Thieves", year: "1948", meta: "De Sica · Italian neorealism peak", badge: "essential" },
+        { title: "Sunset Boulevard", year: "1950", meta: "Wilder · Hollywood eating itself", badge: "essential" },
+        { title: "Rashomon", year: "1950", meta: "Kurosawa · Truth is subjective", badge: "essential" },
+        { title: "A Streetcar Named Desire", year: "1951", meta: "Kazan · Brando's breakthrough", badge: "classic" },
+        { title: "Singin' in the Rain", year: "1952", meta: "Kelly/Donen · Greatest movie musical", badge: "essential" },
+        { title: "Tokyo Story", year: "1953", meta: "Ozu · Quietly devastating", badge: "essential" },
+        { title: "Rear Window", year: "1954", meta: "Hitchcock · Voyeurism and suspense", badge: "essential" },
+        { title: "Seven Samurai", year: "1954", meta: "Kurosawa · Template for all action films", badge: "essential" },
+        { title: "Pather Panchali", year: "1955", meta: "Ray · Indian cinema's finest hour", badge: "classic" },
+        { title: "Rebel Without a Cause", year: "1955", meta: "Ray · James Dean defines a generation", badge: "classic" },
+        { title: "The Night of the Hunter", year: "1955", meta: "Laughton · Terrifying and beautiful", badge: "cult" },
+        { title: "12 Angry Men", year: "1957", meta: "Lumet · One room, infinite tension", badge: "essential" },
+        { title: "Vertigo", year: "1958", meta: "Hitchcock · Obsession made visual", badge: "essential" },
+        { title: "Some Like It Hot", year: "1959", meta: "Wilder · Greatest comedy ever made", badge: "essential" },
+        { title: "Breathless", year: "1960", meta: "Godard · French New Wave explosion", badge: "essential" },
+      ],
+      "1960s: The New Wave Era": [
+        { title: "Psycho", year: "1960", meta: "Hitchcock · Changed horror forever", badge: "essential" },
+        { title: "La Dolce Vita", year: "1960", meta: "Fellini · Modern decadence", badge: "essential" },
+        { title: "Yojimbo", year: "1961", meta: "Kurosawa · The lone warrior archetype", badge: "essential" },
+        { title: "To Kill a Mockingbird", year: "1962", meta: "Mulligan · Justice and innocence", badge: "classic" },
+        { title: "8½", year: "1963", meta: "Fellini · Cinema about cinema", badge: "essential" },
+        { title: "The Great Escape", year: "1963", meta: "Sturges · Classic WW2 adventure", badge: "classic" },
+        { title: "Dr. Strangelove", year: "1964", meta: "Kubrick · Nuclear war as dark comedy", badge: "essential" },
+        { title: "A Fistful of Dollars", year: "1964", meta: "Leone · Spaghetti Western is born", badge: "essential" },
+        { title: "The Sound of Music", year: "1965", meta: "Wise · Cultural phenomenon musical", badge: "classic" },
+        { title: "The Good, the Bad and the Ugly", year: "1966", meta: "Leone · Perfect Western", badge: "essential" },
+        { title: "Persona", year: "1966", meta: "Bergman · Identity dissolves", badge: "essential" },
+        { title: "Blow-Up", year: "1966", meta: "Antonioni · Swinging London mystery", badge: "cult" },
+        { title: "The Graduate", year: "1967", meta: "Nichols · Disillusionment of a generation", badge: "essential" },
+        { title: "In the Heat of the Night", year: "1967", meta: "Jewison · Race in America unflinching", badge: "classic" },
+        { title: "2001: A Space Odyssey", year: "1968", meta: "Kubrick · Cinema's greatest ambition", badge: "essential" },
+        { title: "Rosemary's Baby", year: "1968", meta: "Polanski · Paranoia horror masterpiece", badge: "essential" },
+        { title: "Once Upon a Time in the West", year: "1968", meta: "Leone · Epic final Western", badge: "essential" },
+        { title: "Easy Rider", year: "1969", meta: "Hopper · Freedom and America's dark soul", badge: "classic" },
+        { title: "Midnight Cowboy", year: "1969", meta: "Schlesinger · First X-rated Best Picture", badge: "essential" },
+        { title: "Butch Cassidy and the Sundance Kid", year: "1969", meta: "Hill · Newman & Redford peak charm", badge: "classic" },
+      ],
+      "1970s: The Hollywood Renaissance": [
+        { title: "M*A*S*H", year: "1970", meta: "Altman · Anti-war dark comedy", badge: "classic" },
+        { title: "Five Easy Pieces", year: "1970", meta: "Rafelson · American alienation", badge: "cult" },
+        { title: "A Clockwork Orange", year: "1971", meta: "Kubrick · Ultra-violent and unforgettable", badge: "essential" },
+        { title: "Willy Wonka & the Chocolate Factory", year: "1971", meta: "Stuart · Pure imagination", badge: "classic" },
+        { title: "The French Connection", year: "1971", meta: "Friedkin · Raw NYC thriller", badge: "classic" },
+        { title: "Dirty Harry", year: "1971", meta: "Siegel · Renegade cop template", badge: "classic" },
+        { title: "The Godfather", year: "1972", meta: "Coppola · The greatest American film", badge: "essential" },
+        { title: "Deliverance", year: "1972", meta: "Boorman · Dueling Banjos dread", badge: "classic" },
+        { title: "Aguirre, the Wrath of God", year: "1972", meta: "Herzog · Madness in the jungle", badge: "cult" },
+        { title: "The Exorcist", year: "1973", meta: "Friedkin · Most terrifying horror film", badge: "essential" },
+        { title: "Badlands", year: "1973", meta: "Malick · Poetic outlaw road movie", badge: "cult" },
+        { title: "American Graffiti", year: "1973", meta: "Lucas · Pre-Star Wars Lucas at his best", badge: "classic" },
+        { title: "Chinatown", year: "1974", meta: "Polanski · Neo-noir pinnacle", badge: "essential" },
+        { title: "The Godfather Part II", year: "1974", meta: "Coppola · Rare sequel surpasses original", badge: "essential" },
+        { title: "Young Frankenstein", year: "1974", meta: "Brooks · The best comedy parody", badge: "cult" },
+        { title: "Jaws", year: "1975", meta: "Spielberg · Invented the summer blockbuster", badge: "essential" },
+        { title: "One Flew Over the Cuckoo's Nest", year: "1975", meta: "Forman · Nicholson at peak power", badge: "essential" },
+        { title: "Dog Day Afternoon", year: "1975", meta: "Lumet · Pacino's finest", badge: "classic" },
+        { title: "Monty Python and the Holy Grail", year: "1975", meta: "Gilliam/Jones · Absurdist comedy gold", badge: "essential" },
+        { title: "Barry Lyndon", year: "1975", meta: "Kubrick · Most beautiful film ever shot", badge: "cult" },
+        { title: "Taxi Driver", year: "1976", meta: "Scorsese · Urban paranoia incarnate", badge: "essential" },
+        { title: "Network", year: "1976", meta: "Lumet · Mad as hell prophecy", badge: "essential" },
+        { title: "Rocky", year: "1976", meta: "Avildsen · The underdog template", badge: "essential" },
+        { title: "All the President's Men", year: "1976", meta: "Pakula · Journalism as heroism", badge: "classic" },
+        { title: "Annie Hall", year: "1977", meta: "Allen · Love and neurosis in NYC", badge: "essential" },
+        { title: "Star Wars", year: "1977", meta: "Lucas · Changed cinema forever", badge: "essential" },
+        { title: "Close Encounters of the Third Kind", year: "1977", meta: "Spielberg · Wonder-driven sci-fi", badge: "essential" },
+        { title: "The Deer Hunter", year: "1978", meta: "Cimino · Vietnam trauma epic", badge: "essential" },
+        { title: "Alien", year: "1979", meta: "Scott · Sci-fi horror perfected", badge: "essential" },
+        { title: "Apocalypse Now", year: "1979", meta: "Coppola · Vietnam as fever dream", badge: "essential" },
+        { title: "Manhattan", year: "1979", meta: "Allen · A love letter to NYC", badge: "classic" },
+        { title: "Mad Max", year: "1979", meta: "Miller · Post-apocalypse born", badge: "classic" },
+        { title: "Kramer vs. Kramer", year: "1979", meta: "Benton · Family drama powerhouse", badge: "classic" },
+      ],
+      "1980s: Blockbusters & Indies": [
+        { title: "The Shining", year: "1980", meta: "Kubrick · Horror elevated to art", badge: "essential" },
+        { title: "Raging Bull", year: "1980", meta: "Scorsese · DeNiro disappears into LaMotta", badge: "essential" },
+        { title: "The Empire Strikes Back", year: "1980", meta: "Kershner · Best sequel ever made", badge: "essential" },
+        { title: "Raiders of the Lost Ark", year: "1981", meta: "Spielberg · Adventure cinema perfected", badge: "essential" },
+        { title: "Das Boot", year: "1981", meta: "Petersen · Suffocating submarine warfare", badge: "classic" },
+        { title: "Blade Runner", year: "1982", meta: "Scott · Neon sci-fi noir masterpiece", badge: "essential" },
+        { title: "E.T. the Extra-Terrestrial", year: "1982", meta: "Spielberg · Pure childhood wonder", badge: "essential" },
+        { title: "The Thing", year: "1982", meta: "Carpenter · Peak practical effects horror", badge: "essential" },
+        { title: "Tootsie", year: "1982", meta: "Pollack · Dustin Hoffman at his best", badge: "classic" },
+        { title: "Scarface", year: "1983", meta: "De Palma · Say hello to my little friend", badge: "essential" },
+        { title: "Yentl", year: "1983", meta: "Streisand · Barbra's triumphant passion project", badge: "classic" },
+        { title: "Once Upon a Time in America", year: "1984", meta: "Leone · De Niro's epic farewell to Leone", badge: "essential" },
+        { title: "The Terminator", year: "1984", meta: "Cameron · Sci-fi action template", badge: "essential" },
+        { title: "Amadeus", year: "1984", meta: "Forman · Genius and mediocrity", badge: "essential" },
+        { title: "Ghostbusters", year: "1984", meta: "Reitman · Perfect blockbuster comedy", badge: "essential" },
+        { title: "This Is Spinal Tap", year: "1984", meta: "Reiner · Invented the mockumentary", badge: "essential" },
+        { title: "Brazil", year: "1985", meta: "Gilliam · Dystopian bureaucracy nightmare", badge: "cult" },
+        { title: "Back to the Future", year: "1985", meta: "Zemeckis · Perfect time travel film", badge: "essential" },
+        { title: "The Color Purple", year: "1985", meta: "Spielberg · Powerful Celie's journey", badge: "classic" },
+        { title: "Ran", year: "1985", meta: "Kurosawa · King Lear as samurai epic", badge: "essential" },
+        { title: "Ferris Bueller's Day Off", year: "1986", meta: "Hughes · Carpe diem for teenagers", badge: "essential" },
+        { title: "Aliens", year: "1986", meta: "Cameron · Action-horror perfection", badge: "essential" },
+        { title: "Platoon", year: "1986", meta: "Stone · Vietnam from the inside", badge: "essential" },
+        { title: "Blue Velvet", year: "1986", meta: "Lynch · Suburbia's dark underbelly", badge: "cult" },
+        { title: "Full Metal Jacket", year: "1987", meta: "Kubrick · War strips humanity", badge: "essential" },
+        { title: "RoboCop", year: "1987", meta: "Verhoeven · Satire disguised as action", badge: "cult" },
+        { title: "Die Hard", year: "1988", meta: "McTiernan · Best action film ever made", badge: "essential" },
+        { title: "Rain Man", year: "1988", meta: "Levinson · Hoffman and Cruise at peak", badge: "classic" },
+        { title: "Who Framed Roger Rabbit", year: "1988", meta: "Zemeckis · Technical achievement marvel", badge: "classic" },
+        { title: "The Little Mermaid", year: "1989", meta: "Clements/Musker · Disney Renaissance begins", badge: "essential" },
+        { title: "Do the Right Thing", year: "1989", meta: "Lee · Race in America, scorching", badge: "essential" },
+        { title: "When Harry Met Sally", year: "1989", meta: "Reiner · The romantic comedy", badge: "essential" },
+        { title: "Indiana Jones and the Last Crusade", year: "1989", meta: "Spielberg · Perfect adventure conclusion", badge: "classic" },
+      ],
+      "1990s: Peak Cinema": [
+        { title: "Goodfellas", year: "1990", meta: "Scorsese · As far back as I can remember", badge: "essential" },
+        { title: "Home Alone", year: "1990", meta: "Columbus · The holiday classic", badge: "classic" },
+        { title: "Edward Scissorhands", year: "1990", meta: "Burton · Depp's defining role", badge: "cult" },
+        { title: "The Silence of the Lambs", year: "1991", meta: "Demme · Hannibal Lecter forever", badge: "essential" },
+        { title: "Terminator 2: Judgment Day", year: "1991", meta: "Cameron · Greatest action movie", badge: "essential" },
+        { title: "Beauty and the Beast", year: "1991", meta: "Trousdale/Wise · Disney's perfect film", badge: "essential" },
+        { title: "Boyz n the Hood", year: "1991", meta: "Singleton · South Central reality check", badge: "essential" },
+        { title: "Unforgiven", year: "1992", meta: "Eastwood · Deconstructing the Western", badge: "essential" },
+        { title: "Reservoir Dogs", year: "1992", meta: "Tarantino · Explosive debut", badge: "essential" },
+        { title: "Aladdin", year: "1992", meta: "Clements/Musker · Robin Williams transcendent", badge: "classic" },
+        { title: "Jurassic Park", year: "1993", meta: "Spielberg · Changed VFX forever", badge: "essential" },
+        { title: "Schindler's List", year: "1993", meta: "Spielberg · Unforgettable Holocaust testament", badge: "essential" },
+        { title: "The Fugitive", year: "1993", meta: "Davis · Propulsive thriller perfection", badge: "classic" },
+        { title: "Philadelphia", year: "1993", meta: "Demme · Hanks and Washington, AIDS crisis", badge: "classic" },
+        { title: "The Lion King", year: "1994", meta: "Allers/Minkoff · Hamlet as Disney animation", badge: "essential" },
+        { title: "Pulp Fiction", year: "1994", meta: "Tarantino · Non-linear storytelling revolutionized", badge: "essential" },
+        { title: "The Shawshank Redemption", year: "1994", meta: "Darabont · Hope is a good thing", badge: "essential" },
+        { title: "Forrest Gump", year: "1994", meta: "Zemeckis · Life is like a box of chocolates", badge: "essential" },
+        { title: "Three Colors: Red", year: "1994", meta: "Kieślowski · Polish cinema's pinnacle", badge: "essential" },
+        { title: "Natural Born Killers", year: "1994", meta: "Stone · Media violence satire", badge: "cult" },
+        { title: "Heat", year: "1995", meta: "Mann · Crime epic, Pacino vs DeNiro", badge: "essential" },
+        { title: "Se7en", year: "1995", meta: "Fincher · What's in the box?", badge: "essential" },
+        { title: "Toy Story", year: "1995", meta: "Lasseter · First feature CGI film, perfect", badge: "essential" },
+        { title: "Braveheart", year: "1995", meta: "Gibson · Epic medieval revenge", badge: "classic" },
+        { title: "Casino", year: "1995", meta: "Scorsese · Las Vegas as crime epic", badge: "essential" },
+        { title: "Strange Days", year: "1995", meta: "Bigelow · Underrated cyberpunk noir", badge: "cult" },
+        { title: "Fargo", year: "1996", meta: "Coen Brothers · Dark Midwestern perfection", badge: "essential" },
+        { title: "Trainspotting", year: "1996", meta: "Boyle · Choose life. Scottish energy", badge: "essential" },
+        { title: "The Big Lebowski", year: "1998", meta: "Coen Brothers · The Dude abides", badge: "cult" },
+        { title: "The Truman Show", year: "1998", meta: "Weir · Prescient media satire", badge: "essential" },
+        { title: "Saving Private Ryan", year: "1998", meta: "Spielberg · Most realistic war ever filmed", badge: "essential" },
+        { title: "Dark City", year: "1998", meta: "Proyas · Underrated noir sci-fi gem", badge: "cult" },
+        { title: "The Matrix", year: "1999", meta: "Wachowskis · Mind-bending sci-fi action", badge: "essential" },
+        { title: "Fight Club", year: "1999", meta: "Fincher · First rule: don't talk about it", badge: "essential" },
+        { title: "American Beauty", year: "1999", meta: "Mendes · Suburban despair as beauty", badge: "essential" },
+        { title: "The Sixth Sense", year: "1999", meta: "Shyamalan · I see dead people", badge: "classic" },
+        { title: "Magnolia", year: "1999", meta: "PTA · Frogs fall from the sky", badge: "cult" },
+        { title: "Eyes Wide Shut", year: "1999", meta: "Kubrick · Last Kubrick, still haunting", badge: "essential" },
+        { title: "Being John Malkovich", year: "1999", meta: "Jonze · Surreal comedy genius", badge: "cult" },
+      ],
+      "2000s: The Modern Era": [
+        { title: "Gladiator", year: "2000", meta: "Scott · Are you not entertained?", badge: "essential" },
+        { title: "Requiem for a Dream", year: "2000", meta: "Aronofsky · Addiction's horror", badge: "essential" },
+        { title: "Crouching Tiger, Hidden Dragon", year: "2000", meta: "Lee · Martial arts poetry", badge: "essential" },
+        { title: "Almost Famous", year: "2000", meta: "Crowe · Rock and roll adolescence", badge: "cult" },
+        { title: "Memento", year: "2000", meta: "Nolan · Memory told backwards", badge: "essential" },
+        { title: "Mulholland Drive", year: "2001", meta: "Lynch · Hollywood as dream/nightmare", badge: "essential" },
+        { title: "Spirited Away", year: "2001", meta: "Miyazaki · Greatest animated film ever", badge: "essential" },
+        { title: "Lord of the Rings: Fellowship", year: "2001", meta: "Jackson · Epic fantasy brought to life", badge: "essential" },
+        { title: "Amélie", year: "2001", meta: "Jeunet · French whimsy perfected", badge: "essential" },
+        { title: "In the Mood for Love", year: "2000", meta: "Wong Kar-wai · Longing made visual", badge: "essential" },
+        { title: "Lord of the Rings: Return of the King", year: "2003", meta: "Jackson · Epic conclusion, 11 Oscars", badge: "essential" },
+        { title: "City of God", year: "2002", meta: "Meirelles · Rio favela, brutal and beautiful", badge: "essential" },
+        { title: "Eternal Sunshine of the Spotless Mind", year: "2004", meta: "Gondry · Memory, love, loss", badge: "essential" },
+        { title: "Kill Bill Vol. 1", year: "2003", meta: "Tarantino · Revenge as samurai ballet", badge: "essential" },
+        { title: "Lost in Translation", year: "2003", meta: "Coppola · Loneliness in Tokyo", badge: "cult" },
+        { title: "Oldboy", year: "2003", meta: "Park Chan-wook · Korean revenge twist", badge: "essential" },
+        { title: "Million Dollar Baby", year: "2004", meta: "Eastwood · Boxing and mortality", badge: "classic" },
+        { title: "The Incredibles", year: "2004", meta: "Bird · Best superhero movie, also animated", badge: "essential" },
+        { title: "Batman Begins", year: "2005", meta: "Nolan · Reinvented superheroes as serious", badge: "essential" },
+        { title: "Brokeback Mountain", year: "2005", meta: "Lee · Heartbreaking love story", badge: "essential" },
+        { title: "A History of Violence", year: "2005", meta: "Cronenberg · Identity and American violence", badge: "cult" },
+        { title: "Pan's Labyrinth", year: "2006", meta: "Del Toro · Dark fairy tale masterwork", badge: "essential" },
+        { title: "The Departed", year: "2006", meta: "Scorsese · Cops and criminals blurred", badge: "essential" },
+        { title: "Children of Men", year: "2006", meta: "Cuarón · Dystopia's most hopeful film", badge: "essential" },
+        { title: "Letters from Iwo Jima", year: "2006", meta: "Eastwood · War from the other side", badge: "classic" },
+        { title: "No Country for Old Men", year: "2007", meta: "Coen Brothers · Evil incarnate, Javier Bardem", badge: "essential" },
+        { title: "There Will Be Blood", year: "2007", meta: "PTA · I drink your milkshake", badge: "essential" },
+        { title: "The Assassination of Jesse James", year: "2007", meta: "Dominik · Melancholic Western beauty", badge: "cult" },
+        { title: "Zodiac", year: "2007", meta: "Fincher · Obsession and the Zodiac Killer", badge: "essential" },
+        { title: "WALL-E", year: "2008", meta: "Stanton · Pixar's most ambitious film", badge: "essential" },
+        { title: "The Dark Knight", year: "2008", meta: "Nolan · Ledger's Joker defines cinema", badge: "essential" },
+        { title: "Slumdog Millionaire", year: "2008", meta: "Boyle · Mumbai rags to riches", badge: "classic" },
+        { title: "Let the Right One In", year: "2008", meta: "Alfredson · Swedish vampire loneliness", badge: "cult" },
+        { title: "Inglourious Basterds", year: "2009", meta: "Tarantino · WWII revenge fantasy", badge: "essential" },
+        { title: "Up", year: "2009", meta: "Docter · Opens with the saddest 10 minutes ever", badge: "essential" },
+        { title: "A Serious Man", year: "2009", meta: "Coen Brothers · Job in suburban Minnesota", badge: "cult" },
+        { title: "District 9", year: "2009", meta: "Blomkamp · Apartheid as alien allegory", badge: "classic" },
+        { title: "The Hurt Locker", year: "2009", meta: "Bigelow · War is a drug", badge: "essential" },
+        { title: "Avatar", year: "2009", meta: "Cameron · Redefined visual cinema", badge: "classic" },
+      ],
+      "2010s: Prestige & Reinvention": [
+        { title: "Inception", year: "2010", meta: "Nolan · Dreams within dreams", badge: "essential" },
+        { title: "Black Swan", year: "2010", meta: "Aronofsky · Perfection as obsession", badge: "essential" },
+        { title: "True Grit", year: "2010", meta: "Coen Brothers · Best Western of the decade", badge: "classic" },
+        { title: "The Social Network", year: "2010", meta: "Fincher · Facebook origin as Greek tragedy", badge: "essential" },
+        { title: "Toy Story 3", year: "2010", meta: "Unkrich · Pixar makes adults cry again", badge: "essential" },
+        { title: "The Tree of Life", year: "2011", meta: "Malick · Universe, dinosaurs, family", badge: "cult" },
+        { title: "Drive", year: "2011", meta: "Winding Refn · Neon noir cool", badge: "essential" },
+        { title: "Midnight in Paris", year: "2011", meta: "Allen · Nostalgia is a trap", badge: "classic" },
+        { title: "The Artist", year: "2011", meta: "Hazanavicius · Silent film revival triumph", badge: "classic" },
+        { title: "Hugo", year: "2011", meta: "Scorsese · Love letter to cinema's birth", badge: "classic" },
+        { title: "Lincoln", year: "2012", meta: "Spielberg · DDL disappears into Lincoln", badge: "classic" },
+        { title: "Django Unchained", year: "2012", meta: "Tarantino · Revenge Western on slavery", badge: "essential" },
+        { title: "Zero Dark Thirty", year: "2012", meta: "Bigelow · The hunt for bin Laden", badge: "classic" },
+        { title: "Amour", year: "2012", meta: "Haneke · Aging and love, devastating", badge: "essential" },
+        { title: "The Master", year: "2012", meta: "PTA · Scientology and PTSD", badge: "cult" },
+        { title: "Her", year: "2013", meta: "Jonze · Falling in love with an OS", badge: "essential" },
+        { title: "Gravity", year: "2013", meta: "Cuarón · Space survival, one long take", badge: "essential" },
+        { title: "12 Years a Slave", year: "2013", meta: "McQueen · Slavery depicted with unflinching truth", badge: "essential" },
+        { title: "The Wolf of Wall Street", year: "2013", meta: "Scorsese · Excess and amorality", badge: "essential" },
+        { title: "Boyhood", year: "2014", meta: "Linklater · Filmed over 12 years, stunning", badge: "essential" },
+        { title: "Whiplash", year: "2014", meta: "Chazelle · Ambition vs abuse in music", badge: "essential" },
+        { title: "Gone Girl", year: "2014", meta: "Fincher · Marriage as horror film", badge: "essential" },
+        { title: "Birdman", year: "2014", meta: "Iñárritu · One-take illusion, ego and art", badge: "essential" },
+        { title: "Interstellar", year: "2014", meta: "Nolan · Love transcends spacetime", badge: "essential" },
+        { title: "Mad Max: Fury Road", year: "2015", meta: "Miller · Action cinema's finest achievement", badge: "essential" },
+        { title: "The Revenant", year: "2015", meta: "Iñárritu · DiCaprio earns his Oscar in snow", badge: "classic" },
+        { title: "Room", year: "2015", meta: "Abrahamson · Brie Larson's devastating performance", badge: "essential" },
+        { title: "Carol", year: "2015", meta: "Haynes · Longing in 1950s America", badge: "cult" },
+        { title: "Spotlight", year: "2015", meta: "McCarthy · Journalism as heroism again", badge: "essential" },
+        { title: "The Witch", year: "2015", meta: "Eggers · Puritan dread, wouldst thou like to live deliciously", badge: "cult" },
+        { title: "Moonlight", year: "2016", meta: "Jenkins · Identity, race, sexuality, stunning", badge: "essential" },
+        { title: "La La Land", year: "2016", meta: "Chazelle · Dreams and sacrifice in Hollywood", badge: "essential" },
+        { title: "Arrival", year: "2016", meta: "Villeneuve · Language and time mind-bender", badge: "essential" },
+        { title: "Manchester by the Sea", year: "2016", meta: "Lonergan · Grief without resolution", badge: "essential" },
+        { title: "Hell or High Water", year: "2016", meta: "Mackenzie · Modern Texas neo-Western", badge: "cult" },
+        { title: "Get Out", year: "2017", meta: "Peele · Race horror genius", badge: "essential" },
+        { title: "Blade Runner 2049", year: "2017", meta: "Villeneuve · Worthy sequel, gorgeous", badge: "essential" },
+        { title: "Call Me by Your Name", year: "2017", meta: "Guadagnino · Summer, desire, Italy", badge: "essential" },
+        { title: "Lady Bird", year: "2017", meta: "Gerwig · Coming of age with mother", badge: "essential" },
+        { title: "Dunkirk", year: "2017", meta: "Nolan · War as sensory immersion", badge: "essential" },
+        { title: "The Shape of Water", year: "2017", meta: "Del Toro · A love story with a monster", badge: "classic" },
+        { title: "Roma", year: "2018", meta: "Cuarón · Mexico City in black and white", badge: "essential" },
+        { title: "A Quiet Place", year: "2018", meta: "Krasinski · Silence is survival", badge: "classic" },
+        { title: "Hereditary", year: "2018", meta: "Aster · Most disturbing horror in decades", badge: "essential" },
+        { title: "First Reformed", year: "2017", meta: "Schrader · Faith in crisis", badge: "cult" },
+        { title: "Parasite", year: "2019", meta: "Bong Joon-ho · Class warfare as genre film", badge: "essential" },
+        { title: "Once Upon a Time in Hollywood", year: "2019", meta: "Tarantino · Los Angeles nostalgia", badge: "essential" },
+        { title: "Marriage Story", year: "2019", meta: "Baumbach · Divorce as love story", badge: "essential" },
+        { title: "Knives Out", year: "2019", meta: "Johnson · Perfect modern whodunit", badge: "classic" },
+        { title: "Joker", year: "2019", meta: "Phillips · Phoenix's towering performance", badge: "classic" },
+        { title: "The Irishman", year: "2019", meta: "Scorsese · De-aging and regret", badge: "essential" },
+        { title: "Midsommar", year: "2019", meta: "Aster · Folk horror in broad daylight", badge: "cult" },
+        { title: "Portrait of a Lady on Fire", year: "2019", meta: "Sciamma · Looking and being seen", badge: "essential" },
+      ],
+      "2020s: New Classics": [
+        { title: "Nomadland", year: "2020", meta: "Zhao · America's forgotten wanderers", badge: "essential" },
+        { title: "Sound of Metal", year: "2019", meta: "Marder · Silence as transformation", badge: "essential" },
+        { title: "The Father", year: "2020", meta: "Zeller · Dementia from the inside", badge: "essential" },
+        { title: "Minari", year: "2020", meta: "Lee Isaac Chung · Korean-American immigrant dream", badge: "essential" },
+        { title: "Judas and the Black Messiah", year: "2021", meta: "King · FBI vs Black Panthers", badge: "classic" },
+        { title: "The Power of the Dog", year: "2021", meta: "Campion · Toxic masculinity on the range", badge: "essential" },
+        { title: "Drive My Car", year: "2021", meta: "Hamaguchi · Grief, Chekhov, a red Saab", badge: "essential" },
+        { title: "Titane", year: "2021", meta: "Ducournau · Body horror Palme d'Or", badge: "cult" },
+        { title: "Licorice Pizza", year: "2021", meta: "PTA · 1970s San Fernando Valley energy", badge: "classic" },
+        { title: "CODA", year: "2021", meta: "Heder · Deaf family, hearing daughter", badge: "classic" },
+        { title: "Everything Everywhere All at Once", year: "2022", meta: "Daniels · Multiverse and laundromat taxes", badge: "essential" },
+        { title: "The Banshees of Inisherin", year: "2022", meta: "McDonagh · Friendship's brutal end", badge: "essential" },
+        { title: "Tár", year: "2022", meta: "Field · Blanchett's career-best power trip", badge: "essential" },
+        { title: "The Fabelmans", year: "2022", meta: "Spielberg · Spielberg's own story", badge: "essential" },
+        { title: "All Quiet on the Western Front", year: "2022", meta: "Berger · Anti-war at its most brutal", badge: "essential" },
+        { title: "Aftersun", year: "2022", meta: "Wells · Memory and loss, subtle devastation", badge: "essential" },
+        { title: "Oppenheimer", year: "2023", meta: "Nolan · Trinity and the bomb", badge: "essential" },
+        { title: "Barbie", year: "2023", meta: "Gerwig · Patriarchy examined through pink", badge: "essential" },
+        { title: "Past Lives", year: "2023", meta: "Song · In-yun and lost love", badge: "essential" },
+        { title: "Anatomy of a Fall", year: "2023", meta: "Triet · Marriage, death, and truth", badge: "essential" },
+        { title: "The Zone of Interest", year: "2023", meta: "Glazer · Auschwitz and the banality of evil", badge: "essential" },
+        { title: "Poor Things", year: "2023", meta: "Lanthimos · Frankenstein's creature, feminist", badge: "essential" },
+        { title: "Dune: Part Two", year: "2024", meta: "Villeneuve · Epic sci-fi perfected", badge: "essential" },
+        { title: "The Brutalist", year: "2024", meta: "Corbet · Architecture, ambition, America", badge: "essential" },
+        { title: "A Complete Unknown", year: "2024", meta: "Mangold · Bob Dylan's electric betrayal", badge: "classic" },
+        { title: "Conclave", year: "2024", meta: "Berger · Papal intrigue thriller", badge: "classic" },
+        { title: "Anora", year: "2024", meta: "Baker · Sex work and the American dream", badge: "essential" },
+        { title: "Nickel Boys", year: "2024", meta: "Autor · School of terror, elegant grief", badge: "essential" },
+      ],
+    }
+  },
+  tv: {
+    icon: "📺",
+    color: "#e85447",
+    subcategories: {
+      "Drama Pillars": [
+        { title: "The Wire", year: "2002–08", meta: "HBO · Drug war, journalism, city systems", badge: "essential" },
+        { title: "The Sopranos", year: "1999–07", meta: "HBO · Mobster therapy sessions", badge: "essential" },
+        { title: "Breaking Bad", year: "2008–13", meta: "AMC · Mr. White's transformation", badge: "essential" },
+        { title: "Mad Men", year: "2007–15", meta: "AMC · 1960s advertising and identity", badge: "essential" },
+        { title: "Deadwood", year: "2004–06", meta: "HBO · Best dialogue in television history", badge: "essential" },
+        { title: "The Americans", year: "2013–18", meta: "FX · Soviet spies living as Americans", badge: "essential" },
+        { title: "Six Feet Under", year: "2001–05", meta: "HBO · Death and family and one last episode", badge: "essential" },
+        { title: "Succession", year: "2018–23", meta: "HBO · Media empire family horror comedy", badge: "essential" },
+        { title: "Chernobyl", year: "2019", meta: "HBO · The truth is nuclear", badge: "essential" },
+        { title: "Band of Brothers", year: "2001", meta: "HBO · WW2 from Easy Company's view", badge: "essential" },
+        { title: "True Detective Season 1", year: "2014", meta: "HBO · McConaughey and Harrelson haunt Louisiana", badge: "essential" },
+        { title: "Ozark", year: "2017–22", meta: "Netflix · Family launders cartel money in Missouri", badge: "classic" },
+        { title: "Better Call Saul", year: "2015–22", meta: "AMC · How Jimmy became Saul Goodman", badge: "essential" },
+        { title: "Miniseries: The Night Of", year: "2016", meta: "HBO · Crime and justice unravel", badge: "classic" },
+        { title: "Fleabag", year: "2016–19", meta: "BBC · Breaking the fourth wall of grief", badge: "essential" },
+        { title: "Normal People", year: "2020", meta: "Hulu · Young love, Irish agony", badge: "classic" },
+        { title: "The Leftovers", year: "2014–17", meta: "HBO · After 2% of humanity vanishes", badge: "cult" },
+        { title: "Sharp Objects", year: "2018", meta: "HBO · Amy Adams, wounds and secrets", badge: "classic" },
+        { title: "Severance", year: "2022–", meta: "Apple TV+ · Work-life separation, literally", badge: "essential" },
+        { title: "Andor", year: "2022–", meta: "Disney+ · Star Wars as political thriller", badge: "essential" },
+      ],
+      "Comedy Cornerstones": [
+        { title: "Seinfeld", year: "1989–98", meta: "NBC · Show about nothing, defines an era", badge: "essential" },
+        { title: "The Simpsons (Seasons 1–10)", year: "1989–99", meta: "Fox · Peak TV comedy, cultural canon", badge: "essential" },
+        { title: "Arrested Development", year: "2003–06", meta: "Fox · Layered comedy ahead of its time", badge: "cult" },
+        { title: "The Office (US)", year: "2005–13", meta: "NBC · Documentary comedy gold", badge: "essential" },
+        { title: "It's Always Sunny in Philadelphia", year: "2005–", meta: "FX · Most depraved gang in TV", badge: "cult" },
+        { title: "30 Rock", year: "2006–13", meta: "NBC · Tina Fey's comedy masterwork", badge: "essential" },
+        { title: "Parks and Recreation", year: "2009–15", meta: "NBC · Optimistic government comedy", badge: "essential" },
+        { title: "Community", year: "2009–15", meta: "NBC · Meta pop-culture deconstruction", badge: "cult" },
+        { title: "Curb Your Enthusiasm", year: "2000–24", meta: "HBO · Larry David's social crimes", badge: "essential" },
+        { title: "Frasier", year: "1993–04", meta: "NBC · Sophisticated sitcom royalty", badge: "classic" },
+        { title: "I May Destroy You", year: "2020", meta: "BBC/HBO · Consent and trauma, Michaela Coel", badge: "essential" },
+        { title: "Atlanta", year: "2016–22", meta: "FX · Donald Glover's surreal South", badge: "essential" },
+        { title: "What We Do in the Shadows", year: "2019–24", meta: "FX · Vampire mockumentary brilliance", badge: "classic" },
+        { title: "Abbott Elementary", year: "2021–", meta: "ABC · Best sitcom in years", badge: "essential" },
+        { title: "Barry", year: "2018–23", meta: "HBO · Hitman takes an acting class", badge: "essential" },
+      ],
+      "Sci-Fi & Fantasy": [
+        { title: "The X-Files (Seasons 1–5)", year: "1993–96", meta: "Fox · I want to believe, monsters and conspiracies", badge: "essential" },
+        { title: "Twin Peaks", year: "1990–91", meta: "ABC · Who killed Laura Palmer? Lynch's America", badge: "essential" },
+        { title: "Twin Peaks: The Return", year: "2017", meta: "Showtime · Television's strangest masterpiece", badge: "cult" },
+        { title: "Battlestar Galactica", year: "2004–09", meta: "Syfy · What makes us human, post-9/11 allegory", badge: "essential" },
+        { title: "Game of Thrones (S1–6)", year: "2011–16", meta: "HBO · Fantasy finally taken seriously", badge: "essential" },
+        { title: "Westworld Season 1", year: "2016", meta: "HBO · AI in a theme park", badge: "essential" },
+        { title: "Stranger Things", year: "2016–25", meta: "Netflix · 80s nostalgia meets the Upside Down", badge: "classic" },
+        { title: "Dark", year: "2017–20", meta: "Netflix · German time-travel mind-bender", badge: "essential" },
+        { title: "The Mandalorian", year: "2019–", meta: "Disney+ · Star Wars finds its soul again", badge: "classic" },
+        { title: "The Bear", year: "2022–", meta: "Hulu · Culinary pressure and trauma", badge: "essential" },
+        { title: "Station Eleven", year: "2021", meta: "HBO · Post-pandemic art and survival", badge: "essential" },
+        { title: "Black Mirror", year: "2011–", meta: "Netflix/Channel 4 · Tech nightmares", badge: "essential" },
+        { title: "Devs", year: "2020", meta: "FX · Quantum computing and determinism", badge: "cult" },
+        { title: "For All Mankind", year: "2019–", meta: "Apple TV+ · Soviet Moon race alternate history", badge: "classic" },
+      ],
+      "Crime & Thriller": [
+        { title: "Mindhunter", year: "2017–19", meta: "Netflix · FBI serial killer profiling", badge: "essential" },
+        { title: "True Blood", year: "2008–14", meta: "HBO · Vampires as civil rights allegory", badge: "classic" },
+        { title: "Narcos", year: "2015–17", meta: "Netflix · Pablo Escobar's rise and fall", badge: "essential" },
+        { title: "Peaky Blinders", year: "2013–22", meta: "BBC · Cillian Murphy's sharpest suit", badge: "essential" },
+        { title: "Ozark", year: "2017–22", meta: "Netflix · Launder drug money in Missouri", badge: "classic" },
+        { title: "Mare of Easttown", year: "2021", meta: "HBO · Kate Winslet in small-town murder", badge: "essential" },
+        { title: "The Sinner", year: "2017–", meta: "USA Network · Why not how", badge: "classic" },
+        { title: "Fargo (TV)", year: "2014–", meta: "FX · Anthology crime in frozen Midwest", badge: "essential" },
+        { title: "Sharp Objects", year: "2018", meta: "HBO · Amy Adams and razor-sharp secrets", badge: "classic" },
+      ],
+    }
+  },
+  games: {
+    icon: "🎮",
+    color: "#47b8e8",
+    subcategories: {
+      "Foundational Classics": [
+        { title: "Pong", year: "1972", meta: "Atari · The beginning of everything", badge: "essential" },
+        { title: "Space Invaders", year: "1978", meta: "Taito · Alien invasion became mainstream gaming", badge: "essential" },
+        { title: "Pac-Man", year: "1980", meta: "Namco · Cultural icon of an era", badge: "essential" },
+        { title: "Donkey Kong", year: "1981", meta: "Nintendo · Mario's first appearance", badge: "essential" },
+        { title: "Tetris", year: "1984", meta: "Pajitnov · Most played game of all time", badge: "essential" },
+        { title: "Super Mario Bros.", year: "1985", meta: "Nintendo · Changed everything, twice", badge: "essential" },
+        { title: "The Legend of Zelda", year: "1986", meta: "Nintendo · Adventure gaming foundation", badge: "essential" },
+        { title: "Metroid", year: "1986", meta: "Nintendo · Isolation and power", badge: "classic" },
+        { title: "Mega Man 2", year: "1988", meta: "Capcom · Precision platforming peak", badge: "classic" },
+        { title: "Street Fighter II", year: "1991", meta: "Capcom · Fighting game genre defined", badge: "essential" },
+        { title: "Sonic the Hedgehog", year: "1991", meta: "Sega · Speed as game design philosophy", badge: "essential" },
+        { title: "Mortal Kombat", year: "1992", meta: "Midway · Controversial, historic, brutal", badge: "classic" },
+        { title: "Wolfenstein 3D", year: "1992", meta: "id Software · First person shooter born", badge: "essential" },
+        { title: "DOOM", year: "1993", meta: "id Software · Changed PC gaming forever", badge: "essential" },
+        { title: "Star Fox", year: "1993", meta: "Nintendo · 3D gameplay breakthrough", badge: "classic" },
+        { title: "Earthbound", year: "1994", meta: "Nintendo · Weird, emotional, unforgettable RPG", badge: "cult" },
+      ],
+      "The 3D Revolution (N64/PS1 Era)": [
+        { title: "Super Mario 64", year: "1996", meta: "Nintendo · Invented 3D platformer language", badge: "essential" },
+        { title: "The Legend of Zelda: Ocarina of Time", year: "1998", meta: "Nintendo · Arguably the greatest game ever", badge: "essential" },
+        { title: "Final Fantasy VII", year: "1997", meta: "Square · Made JRPGs mainstream worldwide", badge: "essential" },
+        { title: "Metal Gear Solid", year: "1998", meta: "Konami · Cinematic storytelling in games", badge: "essential" },
+        { title: "Resident Evil 2", year: "1998", meta: "Capcom · Survival horror peak", badge: "essential" },
+        { title: "Castlevania: Symphony of the Night", year: "1997", meta: "Konami · Metroidvania genre invented", badge: "essential" },
+        { title: "GoldenEye 007", year: "1997", meta: "Rare · Console FPS multiplayer born", badge: "essential" },
+        { title: "Crash Bandicoot", year: "1996", meta: "ND · PlayStation's mascot", badge: "classic" },
+        { title: "Spyro the Dragon", year: "1998", meta: "Insomniac · 3D adventure with charm", badge: "classic" },
+        { title: "Pokémon Red/Blue", year: "1996", meta: "Game Freak · Gotta catch 'em all, a generation", badge: "essential" },
+        { title: "StarCraft", year: "1998", meta: "Blizzard · Real-time strategy's apex", badge: "essential" },
+        { title: "Half-Life", year: "1998", meta: "Valve · Storytelling in FPS forever changed", badge: "essential" },
+        { title: "Baldur's Gate", year: "1998", meta: "BioWare · Western RPG cathedral", badge: "essential" },
+        { title: "Planescape: Torment", year: "1999", meta: "Black Isle · What can change the nature of a man", badge: "cult" },
+      ],
+      "2000s Golden Age": [
+        { title: "Halo: Combat Evolved", year: "2001", meta: "Bungie · Console shooter reinvented", badge: "essential" },
+        { title: "Grand Theft Auto III", year: "2001", meta: "Rockstar · Open world games changed forever", badge: "essential" },
+        { title: "The Legend of Zelda: Wind Waker", year: "2002", meta: "Nintendo · Art direction as gameplay", badge: "essential" },
+        { title: "Metroid Prime", year: "2002", meta: "Retro Studios · FPS and exploration fused", badge: "essential" },
+        { title: "Grand Theft Auto: Vice City", year: "2002", meta: "Rockstar · 80s pastiche, greatest OST", badge: "essential" },
+        { title: "Splinter Cell", year: "2002", meta: "Ubisoft · Stealth games reached peak", badge: "classic" },
+        { title: "Star Wars: Knights of the Old Republic", year: "2003", meta: "BioWare · Star Wars RPG, iconic twist", badge: "essential" },
+        { title: "Prince of Persia: Sands of Time", year: "2003", meta: "Ubisoft · Time rewind mechanic changed games", badge: "essential" },
+        { title: "Half-Life 2", year: "2004", meta: "Valve · Physics engine revolution, best FPS", badge: "essential" },
+        { title: "Grand Theft Auto: San Andreas", year: "2004", meta: "Rockstar · Biggest open world of its era", badge: "essential" },
+        { title: "Halo 2", year: "2004", meta: "Bungie · Online console multiplayer begins", badge: "essential" },
+        { title: "World of Warcraft", year: "2004", meta: "Blizzard · MMORPG devoured a generation", badge: "essential" },
+        { title: "Resident Evil 4", year: "2005", meta: "Capcom · Third-person action forever changed", badge: "essential" },
+        { title: "Shadow of the Colossus", year: "2005", meta: "Team Ico · Art in motion", badge: "essential" },
+        { title: "God of War", year: "2005", meta: "SCE · Greek mythology brutality", badge: "essential" },
+        { title: "Guitar Hero", year: "2005", meta: "Harmonix · Music as gameplay", badge: "classic" },
+        { title: "Oblivion", year: "2006", meta: "Bethesda · Open world RPG redefined", badge: "essential" },
+        { title: "Gears of War", year: "2006", meta: "Epic · Cover shooter defined", badge: "classic" },
+        { title: "Wii Sports", year: "2006", meta: "Nintendo · Motion controls reached everyone", badge: "essential" },
+        { title: "BioShock", year: "2007", meta: "Irrational · Objectivism underwater horror", badge: "essential" },
+        { title: "Portal", year: "2007", meta: "Valve · The cake is a lie", badge: "essential" },
+        { title: "Call of Duty 4: Modern Warfare", year: "2007", meta: "Infinity Ward · FPS multiplayer transformed", badge: "essential" },
+        { title: "Mass Effect", year: "2007", meta: "BioWare · Space opera RPG masterpiece", badge: "essential" },
+        { title: "Super Mario Galaxy", year: "2007", meta: "Nintendo · 3D platforming peak", badge: "essential" },
+        { title: "Assassin's Creed", year: "2007", meta: "Ubisoft · Open world stealth history series born", badge: "classic" },
+        { title: "Fallout 3", year: "2008", meta: "Bethesda · Post-nuclear RPG landmark", badge: "essential" },
+        { title: "GTA IV", year: "2008", meta: "Rockstar · Niko Bellic's American dream", badge: "essential" },
+        { title: "Left 4 Dead", year: "2008", meta: "Valve · Co-op survival horror", badge: "classic" },
+        { title: "Metal Gear Solid 4", year: "2008", meta: "Konami · Snake's farewell", badge: "essential" },
+        { title: "LittleBigPlanet", year: "2008", meta: "Media Molecule · User-created content vision", badge: "classic" },
+        { title: "Minecraft", year: "2009", meta: "Mojang · Infinite sandbox, cultural revolution", badge: "essential" },
+        { title: "Uncharted 2", year: "2009", meta: "ND · Cinematic adventure peak", badge: "essential" },
+        { title: "Batman: Arkham Asylum", year: "2009", meta: "Rocksteady · Best superhero game ever", badge: "essential" },
+        { title: "Dragon Age: Origins", year: "2009", meta: "BioWare · Epic fantasy RPG", badge: "classic" },
+        { title: "Demon's Souls", year: "2009", meta: "FromSoftware · Dark brutal RPG, Soulsborne born", badge: "essential" },
+      ],
+      "2010s Masterpieces": [
+        { title: "Red Dead Redemption", year: "2010", meta: "Rockstar · The Western game, melancholy peak", badge: "essential" },
+        { title: "Mass Effect 2", year: "2010", meta: "BioWare · Best RPG of the generation", badge: "essential" },
+        { title: "Halo: Reach", year: "2010", meta: "Bungie · Bungie's farewell masterpiece", badge: "classic" },
+        { title: "StarCraft II", year: "2010", meta: "Blizzard · eSports legitimized", badge: "essential" },
+        { title: "Dark Souls", year: "2011", meta: "FromSoftware · Difficulty as design philosophy", badge: "essential" },
+        { title: "Skyrim", year: "2011", meta: "Bethesda · The open world RPG everyone played", badge: "essential" },
+        { title: "Portal 2", year: "2011", meta: "Valve · Best puzzle game, best co-op", badge: "essential" },
+        { title: "The Elder Scrolls V: Skyrim", year: "2011", meta: "Bethesda · Arrow in the knee", badge: "essential" },
+        { title: "Batman: Arkham City", year: "2011", meta: "Rocksteady · Perfect superhero sequel", badge: "essential" },
+        { title: "Bastion", year: "2011", meta: "Supergiant · Indie game storytelling elevated", badge: "cult" },
+        { title: "Journey", year: "2012", meta: "thatgamecompany · Emotion without words", badge: "essential" },
+        { title: "Far Cry 3", year: "2012", meta: "Ubisoft · Vaas made it iconic", badge: "classic" },
+        { title: "XCOM: Enemy Unknown", year: "2012", meta: "Firaxis · Turn-based strategy reborn", badge: "classic" },
+        { title: "Dishonored", year: "2012", meta: "Arkane · Stealth creativity sandbox", badge: "essential" },
+        { title: "The Walking Dead (Telltale)", year: "2012", meta: "Telltale · Lee and Clementine devastated everyone", badge: "essential" },
+        { title: "Bioshock Infinite", year: "2013", meta: "Irrational · Columbia and alternate history twist", badge: "essential" },
+        { title: "The Last of Us", year: "2013", meta: "ND · Post-apocalyptic parent-child masterpiece", badge: "essential" },
+        { title: "GTA V", year: "2013", meta: "Rockstar · Three protagonists, massive world", badge: "essential" },
+        { title: "Gone Home", year: "2013", meta: "Fullbright · Walking sim as art", badge: "cult" },
+        { title: "Spelunky", year: "2013", meta: "Mossmouth · Roguelite template", badge: "classic" },
+        { title: "Dark Souls II", year: "2014", meta: "FromSoftware · Suffering continues", badge: "classic" },
+        { title: "Dragon Age: Inquisition", year: "2014", meta: "BioWare · Epic RPG last gasp", badge: "classic" },
+        { title: "Bloodborne", year: "2015", meta: "FromSoftware · Gothic horror Soulsborne", badge: "essential" },
+        { title: "The Witcher 3: Wild Hunt", year: "2015", meta: "CD Projekt · Greatest RPG ever made", badge: "essential" },
+        { title: "Metal Gear Solid V", year: "2015", meta: "Konami · Open world stealth, tragic development", badge: "essential" },
+        { title: "Undertale", year: "2015", meta: "Fox · Deconstruct what games tell us to do", badge: "essential" },
+        { title: "Fallout 4", year: "2015", meta: "Bethesda · Open world crafting", badge: "classic" },
+        { title: "Uncharted 4", year: "2016", meta: "ND · Nathan Drake's perfect goodbye", badge: "essential" },
+        { title: "Overwatch", year: "2016", meta: "Blizzard · Team shooter reimagined", badge: "essential" },
+        { title: "Doom (2016)", year: "2016", meta: "id Software · Classic rebooted, RIP AND TEAR", badge: "essential" },
+        { title: "Titanfall 2", year: "2016", meta: "Respawn · Best FPS campaign of the decade", badge: "cult" },
+        { title: "Inside", year: "2016", meta: "Playdead · Dystopian puzzle art", badge: "essential" },
+        { title: "Hyper Light Drifter", year: "2016", meta: "Heart Machine · Wordless melancholy pixel art", badge: "cult" },
+        { title: "The Legend of Zelda: Breath of the Wild", year: "2017", meta: "Nintendo · Open world Zelda revolution", badge: "essential" },
+        { title: "Nier: Automata", year: "2017", meta: "PlatinumGames · Existentialist androids", badge: "essential" },
+        { title: "Persona 5", year: "2017", meta: "Atlus · JRPG style and rebellion", badge: "essential" },
+        { title: "Hollow Knight", year: "2017", meta: "Team Cherry · Indie Metroidvania perfection", badge: "essential" },
+        { title: "Horizon Zero Dawn", year: "2017", meta: "Guerrilla · Robo-dinosaur world, mystery", badge: "classic" },
+        { title: "What Remains of Edith Finch", year: "2017", meta: "Giant Sparrow · Storytelling peak", badge: "essential" },
+        { title: "Super Mario Odyssey", year: "2017", meta: "Nintendo · Hat becomes life", badge: "essential" },
+        { title: "Celeste", year: "2018", meta: "Extremely OK · Platforming and mental health", badge: "essential" },
+        { title: "God of War (2018)", year: "2018", meta: "SCE · Kratos as father, stunning reinvention", badge: "essential" },
+        { title: "Red Dead Redemption 2", year: "2018", meta: "Rockstar · Most beautiful open world, Arthur Morgan", badge: "essential" },
+        { title: "Spider-Man (PS4)", year: "2018", meta: "Insomniac · Best web-swinging, ever", badge: "essential" },
+        { title: "Return of the Obra Dinn", year: "2018", meta: "Pope · Deduction game, astonishing logic puzzle", badge: "cult" },
+        { title: "Sekiro: Shadows Die Twice", year: "2019", meta: "FromSoftware · Precision action mastery", badge: "essential" },
+        { title: "Death Stranding", year: "2019", meta: "Kojima · Walking simulator as statement", badge: "cult" },
+        { title: "Control", year: "2019", meta: "Remedy · Brutalist architecture meets SCP", badge: "cult" },
+        { title: "Outer Wilds", year: "2019", meta: "Mobius Digital · Time loop mystery masterpiece", badge: "essential" },
+        { title: "Disco Elysium", year: "2019", meta: "ZA/UM · Most literary game ever made", badge: "essential" },
+      ],
+      "2020s Essential Plays": [
+        { title: "The Last of Us Part II", year: "2020", meta: "ND · Cycle of violence, divisive but stunning", badge: "essential" },
+        { title: "Ghost of Tsushima", year: "2020", meta: "Sucker Punch · Samurai beauty in open world", badge: "essential" },
+        { title: "Hades", year: "2020", meta: "Supergiant · Perfect roguelite, Zagreus escape", badge: "essential" },
+        { title: "Among Us", year: "2018/2020", meta: "Innersloth · Social deduction became global", badge: "essential" },
+        { title: "It Takes Two", year: "2021", meta: "Hazelight · Co-op puzzle adventure joy", badge: "classic" },
+        { title: "Resident Evil Village", year: "2021", meta: "Capcom · Lady Dimitrescu and gothic survival", badge: "classic" },
+        { title: "Metroid Dread", year: "2021", meta: "Nintendo · Samus returns, fearful perfection", badge: "essential" },
+        { title: "Forza Horizon 5", year: "2021", meta: "Playground · Best racing game in a generation", badge: "classic" },
+        { title: "Deathloop", year: "2021", meta: "Arkane · Stylish time loop assassination", badge: "classic" },
+        { title: "Elden Ring", year: "2022", meta: "FromSoftware · Open world Souls, GOTY no debate", badge: "essential" },
+        { title: "God of War: Ragnarök", year: "2022", meta: "SCE · Norse mythology conclusion, emotional", badge: "essential" },
+        { title: "Stray", year: "2022", meta: "BlueTwelve · Play as a cat, cyberpunk city", badge: "classic" },
+        { title: "Sifu", year: "2022", meta: "Sloclap · Kung fu aging mechanic genius", badge: "cult" },
+        { title: "Vampire Survivors", year: "2022", meta: "Luca Galante · Auto-battler revolution", badge: "cult" },
+        { title: "Tunic", year: "2022", meta: "Isometricorp · Fox in a Zelda world, secrets everywhere", badge: "cult" },
+        { title: "The Legend of Zelda: Tears of the Kingdom", year: "2023", meta: "Nintendo · Built on BotW, surpassed it", badge: "essential" },
+        { title: "Baldur's Gate 3", year: "2023", meta: "Larian · D&D RPG, best of its generation", badge: "essential" },
+        { title: "Alan Wake 2", year: "2023", meta: "Remedy · Weird fiction horror, uncompromising", badge: "cult" },
+        { title: "Armored Core VI", year: "2023", meta: "FromSoftware · Mech combat, FromSoft unleashed", badge: "classic" },
+        { title: "Dave the Diver", year: "2023", meta: "Mintrocket · Cozy surprise of the year", badge: "cult" },
+        { title: "Animal Crossing: New Horizons", year: "2020", meta: "Nintendo · Saved the pandemic", badge: "essential" },
+        { title: "Hi-Fi Rush", year: "2023", meta: "Tango Gameworks · Rhythm action joy", badge: "cult" },
+        { title: "Like a Dragon: Ishin!", year: "2023", meta: "Sega RGG · Samurai soap opera greatness", badge: "cult" },
+        { title: "Astro Bot", year: "2024", meta: "Team Asobi · Best platformer in years, joy", badge: "essential" },
+        { title: "Black Myth: Wukong", year: "2024", meta: "Game Science · Chinese mythology action epic", badge: "classic" },
+        { title: "Balatro", year: "2024", meta: "LocalThunk · Poker roguelite genius", badge: "cult" },
+      ],
+    }
+  },
+  albums: {
+    icon: "🎵",
+    color: "#a347e8",
+    subcategories: {
+      "Pre-Rock Era & Jazz": [
+        { title: "Kind of Blue – Miles Davis", year: "1959", meta: "Modal jazz perfection", badge: "essential" },
+        { title: "A Love Supreme – John Coltrane", year: "1965", meta: "Spiritual jazz, 4-part suite", badge: "essential" },
+        { title: "The Shape of Jazz to Come – Ornette Coleman", year: "1959", meta: "Free jazz begins", badge: "classic" },
+        { title: "Mingus Ah Um – Charles Mingus", year: "1959", meta: "Hard bop masterpiece", badge: "essential" },
+        { title: "Getz/Gilberto – Stan Getz", year: "1964", meta: "Bossa nova crossover classic", badge: "classic" },
+      ],
+      "Rock & Pop Foundations": [
+        { title: "Elvis Presley – Elvis Presley", year: "1956", meta: "Rock and roll's first star", badge: "essential" },
+        { title: "Please Please Me – The Beatles", year: "1963", meta: "Beatlemania begins", badge: "essential" },
+        { title: "A Hard Day's Night – The Beatles", year: "1964", meta: "Mop-top pop genius", badge: "essential" },
+        { title: "Rubber Soul – The Beatles", year: "1965", meta: "The pivot toward art", badge: "essential" },
+        { title: "Highway 61 Revisited – Bob Dylan", year: "1965", meta: "Like a Rolling Stone, electric Dylan", badge: "essential" },
+        { title: "Revolver – The Beatles", year: "1966", meta: "Psychedelia begins, studio as instrument", badge: "essential" },
+        { title: "Pet Sounds – The Beach Boys", year: "1966", meta: "Influenced Sgt. Pepper, emotional depth", badge: "essential" },
+        { title: "Blonde on Blonde – Bob Dylan", year: "1966", meta: "First double album rock landmark", badge: "essential" },
+        { title: "Are You Experienced – Jimi Hendrix", year: "1967", meta: "Guitar god's debut explosion", badge: "essential" },
+        { title: "Sgt. Pepper's Lonely Hearts Club Band – Beatles", year: "1967", meta: "Rock album as art form", badge: "essential" },
+        { title: "The Velvet Underground & Nico", year: "1967", meta: "Everyone who heard it started a band", badge: "essential" },
+        { title: "John Wesley Harding – Bob Dylan", year: "1967", meta: "Country rock pioneered", badge: "classic" },
+        { title: "The Doors – The Doors", year: "1967", meta: "Morrison's dark charisma", badge: "classic" },
+        { title: "Electric Ladyland – Hendrix", year: "1968", meta: "Hendrix at peak power", badge: "essential" },
+        { title: "Beggars Banquet – Rolling Stones", year: "1968", meta: "Sympathy for the Devil", badge: "essential" },
+        { title: "In-A-Gadda-Da-Vida – Iron Butterfly", year: "1968", meta: "Heavy rock ancestor", badge: "classic" },
+        { title: "Led Zeppelin I – Led Zeppelin", year: "1969", meta: "Heavy metal and blues fusion", badge: "essential" },
+        { title: "Abbey Road – The Beatles", year: "1969", meta: "Come Together, peak Beatles craft", badge: "essential" },
+        { title: "Let It Bleed – Rolling Stones", year: "1969", meta: "Gimme Shelter, dark Rolling Stones", badge: "essential" },
+        { title: "Crosby, Stills & Nash – CSN", year: "1969", meta: "Harmonies and folk rock", badge: "classic" },
+        { title: "Led Zeppelin IV", year: "1971", meta: "Stairway to Heaven, peak hard rock", badge: "essential" },
+        { title: "What's Going On – Marvin Gaye", year: "1971", meta: "Soul music and social consciousness", badge: "essential" },
+        { title: "Tapestry – Carole King", year: "1971", meta: "Singer-songwriter template", badge: "essential" },
+        { title: "Hunky Dory – David Bowie", year: "1971", meta: "Bowie's breakthrough, Changes", badge: "essential" },
+        { title: "The Rise and Fall of Ziggy Stardust – Bowie", year: "1972", meta: "Glam rock's greatest album", badge: "essential" },
+        { title: "Exile on Main St. – Rolling Stones", year: "1972", meta: "Greatest rock and roll album ever", badge: "essential" },
+        { title: "Harvest – Neil Young", year: "1972", meta: "Heart of Gold, rural folk-rock", badge: "essential" },
+        { title: "Innervisions – Stevie Wonder", year: "1973", meta: "Stevie at peak creativity", badge: "essential" },
+        { title: "Dark Side of the Moon – Pink Floyd", year: "1973", meta: "Spent 14 years on the charts", badge: "essential" },
+        { title: "Wish You Were Here – Pink Floyd", year: "1975", meta: "For Syd Barrett, haunting beauty", badge: "essential" },
+        { title: "Born to Run – Bruce Springsteen", year: "1975", meta: "The great American album", badge: "essential" },
+        { title: "Horses – Patti Smith", year: "1975", meta: "Punk poetry, Jesus died for somebody's sins", badge: "essential" },
+        { title: "Station to Station – David Bowie", year: "1976", meta: "The Thin White Duke, cocaine genius", badge: "essential" },
+        { title: "Ramones – Ramones", year: "1976", meta: "Punk is born in 29 minutes", badge: "essential" },
+        { title: "Hotel California – Eagles", year: "1977", meta: "Classic rock peak", badge: "essential" },
+        { title: "Never Mind the Bollocks – Sex Pistols", year: "1977", meta: "God Save the Queen, anarchy", badge: "essential" },
+        { title: "Heroes – David Bowie", year: "1977", meta: "Berlin trilogy apex", badge: "essential" },
+        { title: "Rumours – Fleetwood Mac", year: "1977", meta: "Relationships falling apart, beautiful", badge: "essential" },
+        { title: "Parallel Lines – Blondie", year: "1978", meta: "New wave pop perfection", badge: "essential" },
+        { title: "The Clash – The Clash", year: "1977", meta: "Punk meets reggae meets anger", badge: "essential" },
+        { title: "London Calling – The Clash", year: "1979", meta: "Greatest punk album? Greatest album?", badge: "essential" },
+        { title: "Off the Wall – Michael Jackson", year: "1979", meta: "MJ becomes the superstar", badge: "essential" },
+        { title: "Unknown Pleasures – Joy Division", year: "1979", meta: "Post-punk's most haunting debut", badge: "essential" },
+        { title: "Thriller – Michael Jackson", year: "1982", meta: "Best-selling album of all time", badge: "essential" },
+        { title: "Purple Rain – Prince", year: "1984", meta: "Prince at absolute peak, film soundtrack", badge: "essential" },
+        { title: "The Queen Is Dead – The Smiths", year: "1986", meta: "Morrissey's finest hour", badge: "essential" },
+        { title: "Sign 'O' the Times – Prince", year: "1987", meta: "Most ambitious double album of the 80s", badge: "essential" },
+        { title: "Appetite for Destruction – Guns N' Roses", year: "1987", meta: "Hard rock's last big bang", badge: "essential" },
+        { title: "Surfer Rosa – Pixies", year: "1988", meta: "Quiet-loud template for grunge", badge: "essential" },
+        { title: "Straight Outta Compton – N.W.A", year: "1988", meta: "West Coast gangsta rap born", badge: "essential" },
+        { title: "Daydream Nation – Sonic Youth", year: "1988", meta: "Alternative rock's Ulysses", badge: "cult" },
+      ],
+      "1990s: Alternative, Hip-Hop & R&B": [
+        { title: "Paul's Boutique – Beastie Boys", year: "1989", meta: "Sampling as art form", badge: "essential" },
+        { title: "Loveless – My Bloody Valentine", year: "1991", meta: "Shoegaze perfected, two years making", badge: "essential" },
+        { title: "Nevermind – Nirvana", year: "1991", meta: "Grunge goes mainstream, everything changes", badge: "essential" },
+        { title: "Achtung Baby – U2", year: "1991", meta: "Reinvention, Zoo TV era", badge: "essential" },
+        { title: "Ten – Pearl Jam", year: "1991", meta: "Grunge's most accessible classic", badge: "essential" },
+        { title: "Blood Sugar Sex Magik – RHCP", year: "1991", meta: "Funk-rock at its best", badge: "classic" },
+        { title: "The Low End Theory – A Tribe Called Quest", year: "1991", meta: "Jazz rap foundation", badge: "essential" },
+        { title: "The Chronic – Dr. Dre", year: "1992", meta: "G-funk laid down the law", badge: "essential" },
+        { title: "Vs. – Pearl Jam", year: "1993", meta: "Grunge's best kept secret", badge: "classic" },
+        { title: "Enter the Wu-Tang – Wu-Tang Clan", year: "1993", meta: "Staten Island hip-hop changed everything", badge: "essential" },
+        { title: "Doggystyle – Snoop Dogg", year: "1993", meta: "West Coast rap classic", badge: "essential" },
+        { title: "In Utero – Nirvana", year: "1993", meta: "Cobain's final statement", badge: "essential" },
+        { title: "Siamese Dream – Smashing Pumpkins", year: "1993", meta: "Alt-rock stadium ambition", badge: "essential" },
+        { title: "Dummy – Portishead", year: "1994", meta: "Trip-hop's defining album", badge: "essential" },
+        { title: "Ready to Die – Notorious B.I.G.", year: "1994", meta: "East Coast rap at its finest", badge: "essential" },
+        { title: "Parklife – Blur", year: "1994", meta: "Britpop at peak swagger", badge: "classic" },
+        { title: "The Bends – Radiohead", year: "1995", meta: "Alt-rock's most underrated", badge: "essential" },
+        { title: "Mellon Collie – Smashing Pumpkins", year: "1995", meta: "Double album of the decade", badge: "essential" },
+        { title: "Illmatic – Nas", year: "1994", meta: "Greatest hip-hop album ever made", badge: "essential" },
+        { title: "Me Against the World – 2Pac", year: "1995", meta: "Tupac's introspective masterpiece", badge: "essential" },
+        { title: "The Score – Fugees", year: "1996", meta: "Killing Me Softly, global hip-hop", badge: "essential" },
+        { title: "Reasonable Doubt – Jay-Z", year: "1996", meta: "Jay-Z's debut, raw brilliance", badge: "essential" },
+        { title: "All Eyez on Me – 2Pac", year: "1996", meta: "Last album, double disc ambition", badge: "essential" },
+        { title: "Odelay – Beck", year: "1996", meta: "Genre-blending indie classic", badge: "cult" },
+        { title: "OK Computer – Radiohead", year: "1997", meta: "Tech alienation, most important 90s album", badge: "essential" },
+        { title: "Wu-Tang Forever – Wu-Tang Clan", year: "1997", meta: "Double album hip-hop ambition", badge: "classic" },
+        { title: "Either/Or – Elliott Smith", year: "1997", meta: "Sad boy folk-rock essential", badge: "cult" },
+        { title: "Aquemini – Outkast", year: "1998", meta: "ATL hip-hop expands its mind", badge: "essential" },
+        { title: "The Miseducation of Lauryn Hill", year: "1998", meta: "Lauryn's perfect album, never repeated", badge: "essential" },
+        { title: "Car Wheels on a Gravel Road – Lucinda Williams", year: "1998", meta: "Americana peak", badge: "classic" },
+        { title: "Moon Safari – Air", year: "1998", meta: "French electronic chill classic", badge: "classic" },
+        { title: "Mutations – Beck", year: "1998", meta: "Beck in acoustic mode, underrated", badge: "cult" },
+        { title: "The Slim Shady LP – Eminem", year: "1999", meta: "Marshall Mathers arrives, provocateur", badge: "essential" },
+        { title: "Agaetis byrjun – Sigur Rós", year: "1999", meta: "Icelandic post-rock otherworldly beauty", badge: "cult" },
+        { title: "Kid A – Radiohead", year: "2000", meta: "Electronic turn, coldest masterpiece", badge: "essential" },
+      ],
+      "2000s: Indie, R&B & Hip-Hop Golden Age": [
+        { title: "The Marshall Mathers LP – Eminem", year: "2000", meta: "Best rap album of its era", badge: "essential" },
+        { title: "Is This It – The Strokes", year: "2001", meta: "Indie rock revival moment", badge: "essential" },
+        { title: "Songs in A Minor – Alicia Keys", year: "2001", meta: "Piano R&B queen debut", badge: "essential" },
+        { title: "Discovery – Daft Punk", year: "2001", meta: "Electronic music's most fun album", badge: "essential" },
+        { title: "Amnesiac – Radiohead", year: "2001", meta: "Kid A's darker sibling", badge: "cult" },
+        { title: "Stankonia – Outkast", year: "2000", meta: "Ms. Jackson, BOB, southern hip-hop expands", badge: "essential" },
+        { title: "Toxicity – System of a Down", year: "2001", meta: "Metal's most political album", badge: "essential" },
+        { title: "A Rush of Blood to the Head – Coldplay", year: "2002", meta: "British stadium rock ascendant", badge: "classic" },
+        { title: "The Blueprint – Jay-Z", year: "2001", meta: "Jay-Z's finest hour, Kanye produced", badge: "essential" },
+        { title: "Speakerboxxx/The Love Below – Outkast", year: "2003", meta: "Hey Ya!, double album genius", badge: "essential" },
+        { title: "Elephant – The White Stripes", year: "2003", meta: "Seven Nation Army, rock revival", badge: "essential" },
+        { title: "College Dropout – Kanye West", year: "2004", meta: "Changed hip-hop production forever", badge: "essential" },
+        { title: "Franz Ferdinand – Franz Ferdinand", year: "2004", meta: "Post-punk dance revival", badge: "classic" },
+        { title: "Funeral – Arcade Fire", year: "2004", meta: "Indie anthems, community grief", badge: "essential" },
+        { title: "Illinois – Sufjan Stevens", year: "2005", meta: "State project, emotional baroque pop", badge: "cult" },
+        { title: "Demon Days – Gorillaz", year: "2005", meta: "Virtual band concept, DARE, feel good", badge: "essential" },
+        { title: "Late Registration – Kanye West", year: "2005", meta: "Gold Digger, Kanye's peak craft", badge: "essential" },
+        { title: "FutureSex/LoveSounds – Justin Timberlake", year: "2006", meta: "Pop perfection, SexyBack era", badge: "essential" },
+        { title: "Whatever People Say I Am – Arctic Monkeys", year: "2006", meta: "Fastest-selling UK debut ever", badge: "essential" },
+        { title: "Neon Bible – Arcade Fire", year: "2007", meta: "Religious America examined", badge: "classic" },
+        { title: "Graduation – Kanye West", year: "2007", meta: "Homecoming, Stronger, stadium hip-hop", badge: "essential" },
+        { title: "In Rainbows – Radiohead", year: "2007", meta: "Pay what you want, warmest Radiohead", badge: "essential" },
+        { title: "808s & Heartbreak – Kanye West", year: "2008", meta: "Paved the way for Drake, The Weeknd", badge: "essential" },
+        { title: "Fleet Foxes – Fleet Foxes", year: "2008", meta: "Harmony-drenched folk masterpiece", badge: "classic" },
+        { title: "Tha Carter III – Lil Wayne", year: "2008", meta: "Lollipop, Wayne's commercial peak", badge: "essential" },
+        { title: "Modern Vampires of the City – Vampire Weekend", year: "2013", meta: "College indie's finest", badge: "cult" },
+        { title: "xx – The xx", year: "2009", meta: "Intimate British minimalism", badge: "essential" },
+        { title: "Merriweather Post Pavilion – Animal Collective", year: "2009", meta: "Electronic-indie fusion", badge: "cult" },
+        { title: "Wolfgang Amadeus Phoenix – Phoenix", year: "2009", meta: "Lisztomania, French pop-rock peak", badge: "classic" },
+      ],
+      "2010s: The Streaming Era": [
+        { title: "My Beautiful Dark Twisted Fantasy – Kanye", year: "2010", meta: "Greatest album of the decade?", badge: "essential" },
+        { title: "Take Care – Drake", year: "2011", meta: "Marvins Room, emotional rap new template", badge: "essential" },
+        { title: "21 – Adele", year: "2011", meta: "Rolling in the Deep, global domination", badge: "essential" },
+        { title: "Bon Iver – Bon Iver", year: "2011", meta: "Skinny Love era, folk beauty", badge: "classic" },
+        { title: "Watch the Throne – Jay-Z & Kanye", year: "2011", meta: "Two rap kings at their peak", badge: "classic" },
+        { title: "channel ORANGE – Frank Ocean", year: "2012", meta: "Thinkin Bout You, era-defining R&B", badge: "essential" },
+        { title: "good kid, m.A.A.d city – Kendrick", year: "2012", meta: "Compton concept album masterpiece", badge: "essential" },
+        { title: "The 20/20 Experience – Justin Timberlake", year: "2013", meta: "Mirrors, JT's return", badge: "classic" },
+        { title: "Random Access Memories – Daft Punk", year: "2013", meta: "Get Lucky, live instruments electronic", badge: "essential" },
+        { title: "Yeezus – Kanye West", year: "2013", meta: "Industrial hip-hop confrontation", badge: "cult" },
+        { title: "Pure Heroine – Lorde", year: "2013", meta: "Royals, teenager rewrites pop rules", badge: "essential" },
+        { title: "Beyoncé – Beyoncé", year: "2013", meta: "Surprise visual album, changed releases forever", badge: "essential" },
+        { title: "Run the Jewels 2 – RTJ", year: "2014", meta: "Killer Mike & El-P rap fury", badge: "cult" },
+        { title: "To Pimp a Butterfly – Kendrick", year: "2015", meta: "Jazz-rap-soul, Alright, most important album", badge: "essential" },
+        { title: "Carrie & Lowell – Sufjan Stevens", year: "2015", meta: "Grief stripped to bone", badge: "essential" },
+        { title: "1989 – Taylor Swift", year: "2014", meta: "Shake It Off, country to pop", badge: "essential" },
+        { title: "Lemonade – Beyoncé", year: "2016", meta: "Visual album, Hold Up, Formation", badge: "essential" },
+        { title: "Blonde – Frank Ocean", year: "2016", meta: "Nights, Ivy, emotional masterpiece", badge: "essential" },
+        { title: "A Seat at the Table – Solange", year: "2016", meta: "Black womanhood examined beautifully", badge: "essential" },
+        { title: "DAMN. – Kendrick Lamar", year: "2017", meta: "First rap Pulitzer Prize winner", badge: "essential" },
+        { title: "Melodrama – Lorde", year: "2017", meta: "Perfect dark pop album", badge: "essential" },
+        { title: "CTRL – SZA", year: "2017", meta: "R&B emotional honesty reborn", badge: "essential" },
+        { title: "Flower Boy – Tyler, the Creator", year: "2017", meta: "Garden-pop, Tyler's creative rebirth", badge: "essential" },
+        { title: "ye – Kanye West", year: "2018", meta: "Mental health vulnerability in seven tracks", badge: "classic" },
+        { title: "Astroworld – Travis Scott", year: "2018", meta: "Highest album from its era", badge: "essential" },
+        { title: "Igor – Tyler, the Creator", year: "2019", meta: "Art-pop concept, Tyler at peak", badge: "essential" },
+        { title: "When We All Fall Asleep – Billie Eilish", year: "2019", meta: "Bad Guy, 17-year-old redefines pop", badge: "essential" },
+        { title: "Norman Fucking Rockwell – Lana Del Rey", year: "2019", meta: "Venice Bitch, baroque Americana", badge: "essential" },
+        { title: "i,i – Bon Iver", year: "2019", meta: "Justin Vernon's epic conclusion", badge: "classic" },
+      ],
+      "2020s: Modern Essential": [
+        { title: "Chromatica – Lady Gaga", year: "2020", meta: "Dance-pop comeback, Stupid Love era", badge: "classic" },
+        { title: "folklore – Taylor Swift", year: "2020", meta: "Pandemic surprise, indie folk turn", badge: "essential" },
+        { title: "evermore – Taylor Swift", year: "2020", meta: "folklore's darker sibling, willow", badge: "classic" },
+        { title: "Positions – Ariana Grande", year: "2020", meta: "Pop excellence, 34+35", badge: "classic" },
+        { title: "Jubilee – Japanese Breakfast", year: "2021", meta: "Grief to joy, Basically Happy", badge: "cult" },
+        { title: "Sometimes I Might Be Introvert – Little Simz", year: "2021", meta: "UK rap's finest hour", badge: "essential" },
+        { title: "Certified Lover Boy – Drake", year: "2021", meta: "Girls Want Girls, dominant era", badge: "classic" },
+        { title: "Happier Than Ever – Billie Eilish", year: "2021", meta: "Billie grows up, title track stuns", badge: "essential" },
+        { title: "Mr. Morale & The Big Steppers – Kendrick", year: "2022", meta: "Therapy-rap, N95, Mirror", badge: "essential" },
+        { title: "Midnights – Taylor Swift", year: "2022", meta: "Anti-Hero, pop culture dominance", badge: "essential" },
+        { title: "Renaissance – Beyoncé", year: "2022", meta: "Club/house tribute, Cuff It, Break My Soul", badge: "essential" },
+        { title: "Stick Season – Noah Kahan", year: "2022", meta: "Vermont folk-rock emotional hit", badge: "classic" },
+        { title: "The Record – boygenius", year: "2023", meta: "Phoebe Bridgers/JBEP/Lucy Dacus supergroup", badge: "essential" },
+        { title: "Guts – Olivia Rodrigo", year: "2023", meta: "vampire, teenage angst perfected", badge: "essential" },
+        { title: "Did You Know That There's a Tunnel – Boygenius", year: "2023", meta: "Indie rock vulnerability", badge: "classic" },
+        { title: "The Great Impersonator – Halsey", year: "2024", meta: "Genre-fluid artistic statement", badge: "cult" },
+        { title: "Short n' Sweet – Sabrina Carpenter", year: "2024", meta: "Espresso, pop perfection of its moment", badge: "essential" },
+        { title: "GNX – Kendrick Lamar", year: "2024", meta: "Surprise album after Drake beef peak", badge: "essential" },
+        { title: "Radical Optimism – Dua Lipa", year: "2024", meta: "Houdini, disco-pop evolution", badge: "classic" },
+      ],
+    }
+  },
+  anime: {
+    icon: "⛩️",
+    color: "#e84789",
+    subcategories: {
+      "Studio Ghibli Canon": [
+        { title: "Nausicaä of the Valley of the Wind", year: "1984", meta: "Miyazaki · Pre-Ghibli epic, ecological", badge: "essential" },
+        { title: "Castle in the Sky", year: "1986", meta: "Miyazaki · Adventure and flying machines", badge: "essential" },
+        { title: "My Neighbor Totoro", year: "1988", meta: "Miyazaki · Childhood wonder incarnate", badge: "essential" },
+        { title: "Grave of the Fireflies", year: "1988", meta: "Takahata · WW2 tragedy, never the same after", badge: "essential" },
+        { title: "Kiki's Delivery Service", year: "1989", meta: "Miyazaki · Finding your purpose", badge: "essential" },
+        { title: "Only Yesterday", year: "1991", meta: "Takahata · Nostalgia and adult dreams", badge: "classic" },
+        { title: "Porco Rosso", year: "1992", meta: "Miyazaki · Pig pilot and style", badge: "classic" },
+        { title: "Pom Poko", year: "1994", meta: "Takahata · Environmental folklore", badge: "classic" },
+        { title: "Princess Mononoke", year: "1997", meta: "Miyazaki · Nature vs humanity, stunning", badge: "essential" },
+        { title: "Spirited Away", year: "2001", meta: "Miyazaki · Oscar winner, greatest Ghibli", badge: "essential" },
+        { title: "Howl's Moving Castle", year: "2004", meta: "Miyazaki · Love defies war", badge: "essential" },
+        { title: "Ponyo", year: "2008", meta: "Miyazaki · Underwater wonder for children", badge: "classic" },
+        { title: "The Wind Rises", year: "2013", meta: "Miyazaki · Aircraft designer, final film", badge: "essential" },
+        { title: "The Boy and the Heron", year: "2023", meta: "Miyazaki · Grief and rebirth, Palme d'Or spirit", badge: "essential" },
+      ],
+      "Essential Series": [
+        { title: "Neon Genesis Evangelion", year: "1995", meta: "Anno · Mecha and mental breakdown, changed anime", badge: "essential" },
+        { title: "Cowboy Bebop", year: "1998", meta: "Watanabe · Jazz, space, existentialism", badge: "essential" },
+        { title: "Fullmetal Alchemist: Brotherhood", year: "2009", meta: "Bones · Near-perfect shonen story arc", badge: "essential" },
+        { title: "Hunter x Hunter (2011)", year: "2011", meta: "Madhouse · Complex power system, Chimera Ant arc", badge: "essential" },
+        { title: "Attack on Titan", year: "2013", meta: "WIT/MAPPA · Titan horror, political revelation", badge: "essential" },
+        { title: "Steins;Gate", year: "2011", meta: "White Fox · Time travel thriller, El Psy Kongroo", badge: "essential" },
+        { title: "Death Note", year: "2006", meta: "Madhouse · Kira's cat-and-mouse justice", badge: "essential" },
+        { title: "One Punch Man", year: "2015", meta: "Madhouse · Superhero deconstruction", badge: "essential" },
+        { title: "Demon Slayer", year: "2019", meta: "ufotable · Beautiful animation, Tanjiro's journey", badge: "essential" },
+        { title: "Vinland Saga", year: "2019", meta: "WIT · Viking revenge becomes pacifist philosophy", badge: "essential" },
+        { title: "Mob Psycho 100", year: "2016", meta: "Bones · Psychic boy learns humanity", badge: "essential" },
+        { title: "Jujutsu Kaisen", year: "2020", meta: "MAPPA · Curses and spectacular fights", badge: "essential" },
+        { title: "Chainsaw Man", year: "2022", meta: "MAPPA · Devils, blood, Fujimoto's chaos", badge: "essential" },
+        { title: "Frieren: Beyond Journey's End", year: "2023", meta: "Madhouse · Elf mage post-quest melancholy", badge: "essential" },
+        { title: "Berserk", year: "1997", meta: "OLM · Dark fantasy, Griffith's betrayal", badge: "essential" },
+        { title: "Mushishi", year: "2005", meta: "Artland · Episodic folklore beauty", badge: "cult" },
+        { title: "Parasyte", year: "2014", meta: "Madhouse · Alien body horror thriller", badge: "classic" },
+        { title: "Your Lie in April", year: "2014", meta: "A-1 Pictures · Music and grief, bring tissues", badge: "essential" },
+        { title: "Sword Art Online", year: "2012", meta: "A-1 Pictures · Virtual reality trapped, influential", badge: "classic" },
+        { title: "Haikyuu!!", year: "2014", meta: "Production I.G · Best sports anime, volleyball", badge: "essential" },
+      ],
+      "Essential Films": [
+        { title: "Akira", year: "1988", meta: "Otomo · Neo-Tokyo, cyberpunk anime defined", badge: "essential" },
+        { title: "Ghost in the Shell", year: "1995", meta: "Oshii · AI identity, influenced The Matrix", badge: "essential" },
+        { title: "Perfect Blue", year: "1997", meta: "Kon · Pop idol horror psychological", badge: "essential" },
+        { title: "Jin-Roh: The Wolf Brigade", year: "1998", meta: "Okiura · Military tragedy", badge: "cult" },
+        { title: "Millennium Actress", year: "2001", meta: "Kon · Film history as character journey", badge: "essential" },
+        { title: "Tokyo Godfathers", year: "2003", meta: "Kon · Homeless found family at Christmas", badge: "essential" },
+        { title: "Paprika", year: "2006", meta: "Kon · Dream machine, inspired Inception", badge: "essential" },
+        { title: "Summer Wars", year: "2009", meta: "Hosoda · Family vs digital world", badge: "classic" },
+        { title: "The Girl Who Leapt Through Time", year: "2006", meta: "Hosoda · Time loops and consequences", badge: "essential" },
+        { title: "Wolf Children", year: "2012", meta: "Hosoda · Motherhood and belonging", badge: "essential" },
+        { title: "Your Name.", year: "2016", meta: "Shinkai · Body-swap romance, phenomenon", badge: "essential" },
+        { title: "A Silent Voice", year: "2016", meta: "KyoAni · Bullying, deafness, redemption", badge: "essential" },
+        { title: "Weathering With You", year: "2019", meta: "Shinkai · Love in rainy Tokyo", badge: "classic" },
+        { title: "Belle", year: "2021", meta: "Hosoda · Virtual world musical masterpiece", badge: "essential" },
+      ],
+    }
+  },
+  books: {
+    icon: "📖",
+    color: "#47e8a3",
+    subcategories: {
+      "Fiction Canon": [
+        { title: "Don Quixote – Cervantes", year: "1605", meta: "The first novel. Knight errantry and delusion", badge: "essential" },
+        { title: "Pride and Prejudice – Jane Austen", year: "1813", meta: "Social comedy, Darcy and Bennet forever", badge: "essential" },
+        { title: "Moby Dick – Herman Melville", year: "1851", meta: "The white whale, obsession as America", badge: "essential" },
+        { title: "Crime and Punishment – Dostoevsky", year: "1866", meta: "Guilt and morality, Raskolnikov's torment", badge: "essential" },
+        { title: "Anna Karenina – Tolstoy", year: "1877", meta: "The train, society, and passion", badge: "essential" },
+        { title: "The Adventures of Huckleberry Finn – Twain", year: "1884", meta: "American literature's defining novel", badge: "essential" },
+        { title: "The Brothers Karamazov – Dostoevsky", year: "1880", meta: "Faith, doubt, murder, and love", badge: "essential" },
+        { title: "The Picture of Dorian Gray – Wilde", year: "1890", meta: "Beauty, decay, and decadence", badge: "essential" },
+        { title: "Heart of Darkness – Conrad", year: "1899", meta: "Colonialism and the horror within", badge: "essential" },
+        { title: "The Great Gatsby – Fitzgerald", year: "1925", meta: "The American Dream's hollow core", badge: "essential" },
+        { title: "Mrs Dalloway – Virginia Woolf", year: "1925", meta: "One day in London, stream of consciousness", badge: "essential" },
+        { title: "To the Lighthouse – Virginia Woolf", year: "1927", meta: "Time, loss, and perception", badge: "essential" },
+        { title: "Brave New World – Aldous Huxley", year: "1932", meta: "Pleasure as control, dystopian counterpart", badge: "essential" },
+        { title: "Their Eyes Were Watching God – Hurston", year: "1937", meta: "Black women's self-determination, Southern beauty", badge: "essential" },
+        { title: "The Grapes of Wrath – Steinbeck", year: "1939", meta: "Dust Bowl America, the Joad family", badge: "essential" },
+        { title: "The Stranger – Camus", year: "1942", meta: "Absurdism, Meursault kills on the beach", badge: "essential" },
+        { title: "Animal Farm – Orwell", year: "1945", meta: "All animals are equal, but...", badge: "essential" },
+        { title: "Nineteen Eighty-Four – Orwell", year: "1949", meta: "Big Brother is watching, doublethink", badge: "essential" },
+        { title: "The Catcher in the Rye – Salinger", year: "1951", meta: "Holden Caulfield and teenage alienation", badge: "essential" },
+        { title: "East of Eden – Steinbeck", year: "1952", meta: "Cain and Abel in California", badge: "essential" },
+        { title: "Invisible Man – Ellison", year: "1952", meta: "Black identity in white America", badge: "essential" },
+        { title: "Lord of the Flies – Golding", year: "1954", meta: "Civilization stripped, boys on island", badge: "essential" },
+        { title: "Lolita – Nabokov", year: "1955", meta: "Unreliable narrator, gorgeous and disturbing", badge: "essential" },
+        { title: "On the Road – Kerouac", year: "1957", meta: "Beat generation, freedom and searching", badge: "classic" },
+        { title: "To Kill a Mockingbird – Lee", year: "1960", meta: "Atticus Finch and justice in the South", badge: "essential" },
+        { title: "Catch-22 – Heller", year: "1961", meta: "War bureaucracy as absurdist comedy", badge: "essential" },
+        { title: "One Flew Over the Cuckoo's Nest – Kesey", year: "1962", meta: "McMurphy vs. the institution", badge: "essential" },
+        { title: "A Clockwork Orange – Burgess", year: "1962", meta: "Ultraviolence and free will", badge: "essential" },
+        { title: "The Bell Jar – Plath", year: "1963", meta: "Mental illness through Esther Greenwood", badge: "essential" },
+        { title: "In Cold Blood – Capote", year: "1966", meta: "True crime as literary form", badge: "essential" },
+        { title: "Slaughterhouse-Five – Vonnegut", year: "1969", meta: "So it goes. Dresden bombing, time travel", badge: "essential" },
+        { title: "One Hundred Years of Solitude – Márquez", year: "1967", meta: "Magic realism pinnacle, Buendía family", badge: "essential" },
+        { title: "The Master and Margarita – Bulgakov", year: "1967", meta: "Devil visits Stalin's Moscow", badge: "cult" },
+        { title: "Beloved – Toni Morrison", year: "1987", meta: "Slavery's ghost, Nobel Prize winner", badge: "essential" },
+        { title: "The Left Hand of Darkness – Le Guin", year: "1969", meta: "Gender and identity in sci-fi", badge: "essential" },
+        { title: "Gravity's Rainbow – Pynchon", year: "1973", meta: "Dense, paranoid, WWII pynchonian madness", badge: "cult" },
+        { title: "Blood Meridian – Cormac McCarthy", year: "1985", meta: "Violence on the American frontier, brutal", badge: "essential" },
+        { title: "The Handmaid's Tale – Atwood", year: "1985", meta: "Gilead's theocracy, women's autonomy", badge: "essential" },
+        { title: "Midnight's Children – Rushdie", year: "1981", meta: "Indian independence, magic realism", badge: "essential" },
+        { title: "Norwegian Wood – Murakami", year: "1987", meta: "Loss and love, Murakami's accessible peak", badge: "essential" },
+        { title: "White Noise – DeLillo", year: "1985", meta: "Consumerism, death, chemical cloud", badge: "cult" },
+        { title: "The Remains of the Day – Ishiguro", year: "1989", meta: "English butler and regret", badge: "essential" },
+        { title: "American Psycho – Ellis", year: "1991", meta: "Patrick Bateman, capitalism as sociopathy", badge: "cult" },
+        { title: "Infinite Jest – David Foster Wallace", year: "1996", meta: "Entertainment, addiction, tennis, 1000 pages", badge: "cult" },
+        { title: "The God of Small Things – Roy", year: "1997", meta: "Caste and love in Kerala", badge: "essential" },
+        { title: "Harry Potter (series) – Rowling", year: "1997", meta: "Defined a generation's childhood", badge: "essential" },
+        { title: "The Corrections – Franzen", year: "2001", meta: "American family dysfunction", badge: "classic" },
+        { title: "Never Let Me Go – Ishiguro", year: "2005", meta: "Quiet dystopia, clones and mortality", badge: "essential" },
+        { title: "The Road – Cormac McCarthy", year: "2006", meta: "Father and son in post-apocalypse", badge: "essential" },
+        { title: "2666 – Bolaño", year: "2004", meta: "Femicide, literature, sprawling epic", badge: "cult" },
+        { title: "The Kite Runner – Hosseini", year: "2003", meta: "Afghanistan, friendship, redemption", badge: "classic" },
+        { title: "A Little Life – Hanya Yanagihara", year: "2015", meta: "Trauma and friendship, devastating", badge: "essential" },
+        { title: "Normal People – Sally Rooney", year: "2018", meta: "Irish millennial love", badge: "classic" },
+        { title: "Lincoln in the Bardo – Saunders", year: "2017", meta: "Lincoln's son's ghost, innovative form", badge: "cult" },
+        { title: "The Vegetarian – Han Kang", year: "2007", meta: "Korean Nobel winner, body and defiance", badge: "essential" },
+        { title: "Demon Copperhead – Kingsolver", year: "2022", meta: "Opioid crisis through Dickens lens", badge: "essential" },
+      ],
+      "Science Fiction & Fantasy": [
+        { title: "The Lord of the Rings – Tolkien", year: "1954", meta: "Fantasy genre foundation, the one ring", badge: "essential" },
+        { title: "The Hobbit – Tolkien", year: "1937", meta: "There and back again, Bilbo's adventure", badge: "essential" },
+        { title: "Dune – Herbert", year: "1965", meta: "The greatest sci-fi epic ever written", badge: "essential" },
+        { title: "Foundation – Asimov", year: "1951", meta: "Psychohistory and galactic empire", badge: "essential" },
+        { title: "Fahrenheit 451 – Bradbury", year: "1953", meta: "Books burned, firemen start fires", badge: "essential" },
+        { title: "Stranger in a Strange Land – Heinlein", year: "1961", meta: "Martian raised human, counterculture bible", badge: "classic" },
+        { title: "The Hitchhiker's Guide to the Galaxy – Adams", year: "1979", meta: "42. British comedy sci-fi perfection", badge: "essential" },
+        { title: "Neuromancer – Gibson", year: "1984", meta: "Cyberspace coined, cyberpunk born", badge: "essential" },
+        { title: "Ender's Game – Card", year: "1985", meta: "Children as soldiers, game as reality", badge: "classic" },
+        { title: "A Song of Ice and Fire – Martin", year: "1996", meta: "Gritty fantasy, all men must die", badge: "essential" },
+        { title: "The Name of the Wind – Rothfuss", year: "2007", meta: "Kvothe's legend told in inn", badge: "classic" },
+        { title: "The Fifth Season – Jemisin", year: "2015", meta: "Apocalyptic geology, second person", badge: "essential" },
+        { title: "Project Hail Mary – Weir", year: "2021", meta: "Astronaut alone in space, Rocky", badge: "essential" },
+      ],
+    }
+  }
+};
+
+// Flatten all items and load saved state
+let savedState = {};
+try {
+  const raw = localStorage.getItem('mustSeeList');
+  if (raw) savedState = JSON.parse(raw);
+} catch(e) {}
+
+function saveState() {
+  try { localStorage.setItem('mustSeeList', JSON.stringify(savedState)); } catch(e) {}
+}
+
+function buildId(cat, sub, title) {
+  return `${cat}|${sub}|${title}`.replace(/[^a-zA-Z0-9|]/g, '_');
+}
+
+function renderAll() {
+  const container = document.getElementById('main-content');
+  container.innerHTML = '';
+
+  for (const [catKey, catData] of Object.entries(DATA)) {
+    const section = document.createElement('div');
+    section.className = `category-section ${catKey}`;
+    section.dataset.cat = catKey;
+
+    let totalCat = 0;
+    let checkedCat = 0;
+
+    let subHtml = '';
+    for (const [subName, items] of Object.entries(catData.subcategories)) {
+      subHtml += `<div class="subcategory"><div class="subcategory-title">${subName}</div><div class="items-grid">`;
+      for (const item of items) {
+        const id = buildId(catKey, subName, item.title);
+        const checked = savedState[id] ? 'checked' : '';
+        totalCat++;
+        if (checked) checkedCat++;
+        const badgeClass = `badge-${item.badge}`;
+        subHtml += `
+          <div class="item ${checked}" data-id="${id}" data-cat="${catKey}" onclick="toggleItem(this)">
+            <div class="checkbox"><span class="checkmark">✓</span></div>
+            <div class="item-info">
+              <div class="item-title">${item.title}</div>
+              <div class="item-meta">${item.year} · ${item.meta}</div>
+            </div>
+            <div class="item-badge ${badgeClass}">${item.badge}</div>
+          </div>`;
+      }
+      subHtml += `</div></div>`;
+    }
+
+    section.innerHTML = `
+      <div class="category-header">
+        <span class="category-icon">${catData.icon}</span>
+        <span class="category-title">${catKey.toUpperCase()}</span>
+        <span class="category-count" id="count-${catKey}">${checkedCat}/${totalCat}</span>
+      </div>
+      ${subHtml}
+    `;
+    container.appendChild(section);
+  }
+
+  updateStats();
+}
+
+function toggleItem(el) {
+  const id = el.dataset.id;
+  const wasChecked = el.classList.contains('checked');
+  el.classList.toggle('checked');
+  if (wasChecked) {
+    delete savedState[id];
+  } else {
+    savedState[id] = true;
+    spawnConfetti(el);
+  }
+  saveState();
+  updateStats();
+  updateCatCount(el.dataset.cat);
+}
+
+function updateCatCount(catKey) {
+  const section = document.querySelector(`.category-section[data-cat="${catKey}"]`);
+  if (!section) return;
+  const items = section.querySelectorAll('.item');
+  const checked = section.querySelectorAll('.item.checked').length;
+  const countEl = document.getElementById(`count-${catKey}`);
+  if (countEl) countEl.textContent = `${checked}/${items.length}`;
+}
+
+function updateStats() {
+  const allItems = document.querySelectorAll('.item');
+  const checkedItems = document.querySelectorAll('.item.checked');
+  const total = allItems.length;
+  const checked = checkedItems.length;
+  const pct = total ? Math.round((checked / total) * 100) : 0;
+
+  document.getElementById('checked-count').textContent = checked;
+  document.getElementById('total-count').textContent = total;
+  document.getElementById('pct-count').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  const labels = ['Your journey begins...', 'The adventure starts!', 'Making progress!', 'Halfway there!', 'Getting serious!', 'Almost a cinephile!', 'Master of culture!'];
+  const idx = Math.min(Math.floor(pct / 15), labels.length - 1);
+  document.getElementById('progress-label').textContent = labels[idx];
+
+  checkMilestones(pct);
+}
+
+let lastMilestone = 0;
+function checkMilestones(pct) {
+  const milestones = [10, 25, 50, 75, 100];
+  for (const m of milestones) {
+    if (pct >= m && lastMilestone < m) {
+      lastMilestone = m;
+      showMilestone(m === 100 ? '🏆 100% COMPLETE!' : `🎉 ${m}% DONE!`);
+    }
+  }
+}
+
+function showMilestone(text) {
+  const el = document.getElementById('milestone');
+  el.textContent = text;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function spawnConfetti(el) {
+  const rect = el.getBoundingClientRect();
+  const colors = ['#e8c547', '#e85447', '#47b8e8', '#a347e8', '#e84789', '#47e8a3'];
+  for (let i = 0; i < 8; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'confetti-burst';
+    dot.style.cssText = `
+      left: ${rect.left + rect.width/2 + (Math.random()-0.5)*40}px;
+      top: ${rect.top + rect.height/2}px;
+      width: 8px; height: 8px;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+      animation: fly-up ${0.6 + Math.random()*0.4}s forwards;
+      animation-delay: ${Math.random()*0.2}s;
+    `;
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 1200);
+  }
+}
+
+// Filter controls
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilters();
+  });
+});
+
+document.getElementById('search-input').addEventListener('input', applyFilters);
+
+function applyFilters() {
+  const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+  const search = document.getElementById('search-input').value.toLowerCase();
+
+  document.querySelectorAll('.category-section').forEach(section => {
+    const cat = section.dataset.cat;
+    const catMatch = activeFilter === 'all' || activeFilter === cat || activeFilter === 'unchecked';
+    section.style.display = catMatch ? '' : 'none';
+
+    section.querySelectorAll('.item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      const searchMatch = !search || text.includes(search);
+      const uncheckedMatch = activeFilter !== 'unchecked' || !item.classList.contains('checked');
+      item.style.display = (searchMatch && uncheckedMatch) ? '' : 'none';
+    });
+
+    // Hide empty subcategories
+    section.querySelectorAll('.subcategory').forEach(sub => {
+      const visible = sub.querySelectorAll('.item:not([style*="display: none"])').length;
+      sub.style.display = visible ? '' : 'none';
+    });
+  });
+}
+
+renderAll();
+</script>
+</body>
+</html>
